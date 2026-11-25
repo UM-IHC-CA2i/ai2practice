@@ -147,3 +147,5 @@
 .cur-module.wip .cur-module-head .cur-kicker { color: var(--muted); }
 .cur-module.wip .cur-module-head h3, .cur-module.wip .cur-t a { color: var(--muted); }
 .cur-track.wip { --c: #8a94a3 !important; }
+.cur-goals { margin: 0; padding-left: 1.3em; max-width: 720px; display: grid; gap: 8px; }
+.cur-goals li::marker { color: var(--route-core); font-weight: 600; }

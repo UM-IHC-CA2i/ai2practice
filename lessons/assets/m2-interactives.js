@@ -6,9 +6,10 @@
   // Drag-to-order now lives in interactives.js (.ix-order).
   // Each widget finds its own markup:
   //   .m2-sv         head CT stack scroller with find-the-slice tasks (2.1)
-  //   .m2-window     CT window explorer on a drawn chest CT slice (2.2)
+  //   .m2-window     CT window explorer on a drawn chest CT slice (2.4)
   //   .m2-journey    system map that lights up with the active .mi-step (2.3)
-  //   .m2-translate  write a plain-language version, then compare with a sample (2.4)
+  //   .m2-translate  write a plain-language version, then compare with a sample (2.2)
+  //   .m2-nlp        edit words in a report and see what NLP pulls out and what happens next (2.2)
 
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
@@ -234,6 +235,37 @@
     });
     nxt.addEventListener('click', function() { t++; showTask(); });
     showTask();
+    draw();
+  });
+  // ── Edit the report (2.2) ──
+  // <div class="m2-nlp"> <div class="m2-nlp-doc"> <select data-slot="cert|size|side|rec"> ... </div> <div class="m2-nlp-out"></div></div>
+  // Follow-up advice: Fleischner 2017, single solid nodule, low-risk patient (simplified for teaching).
+  all('.m2-nlp').forEach(function(box) {
+    var out = box.querySelector('.m2-nlp-out');
+    function v(k) { return box.querySelector('[data-slot="' + k + '"]').value; }
+    function row(label, val, note, bad) {
+      return '<div class="m2-nlp-row' + (bad ? ' bad' : '') + '"><span>' + label + '</span><b>' + val + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</div>';
+    }
+    function draw() {
+      var cert = v('cert'), size = +v('size'), side = v('side'), rec = v('rec') === 'yes';
+      var pe = { pos: 'Positive', unc: 'Uncertain', neg: 'Negative' }[cert];
+      var fu = size < 6 ? 'No routine follow-up needed' : size <= 8 ? 'CT in 6 to 12 months' : 'CT in about 3 months, PET/CT or biopsy';
+      var next = cert === 'pos' ? 'Treatment for the clot (blood thinners) starts.'
+        : cert === 'unc' ? 'The team has to decide: treat anyway, or order another test. Many would phone the radiologist.'
+        : 'No treatment for a clot. The team looks for another cause of his symptoms.';
+      var track = !rec ? (size >= 6 ? 'Nothing to track: no recommendation was written, so the nodule can be lost.' : 'Nothing to track (none needed at this size).')
+        : 'Follow-up flagged (' + fu + '), ' + side + ' upper lobe.';
+      out.innerHTML =
+        '<h4>What an NLP tool pulls out</h4>' +
+        row('Pulmonary embolism', pe, cert === 'unc' ? 'Some datasets turn "uncertain" into yes, others into no.' : '') +
+        row('Simple keyword search', 'Positive', cert === 'neg' ? 'Wrong: it found the words "pulmonary embolism" and missed the "no evidence of" in front.' : cert === 'unc' ? 'It cannot tell a hedge from a yes.' : '', cert !== 'pos') +
+        row('Nodule', size + ' mm, ' + side + ' upper lobe', '') +
+        row('Follow-up tracker', rec ? 'Flagged' : 'Not flagged', track, !rec && size >= 6) +
+        '<h4>What happens next</h4><p>' + next + ' ' +
+        (size < 6 ? 'A nodule this small in a low-risk patient usually needs no follow-up.' : 'Guideline for a nodule this size: ' + fu + '.') +
+        (side === 'left' ? ' If "left" was a speech-recognition slip, the next radiologist will search the wrong lung.' : '') + '</p>';
+    }
+    all('select', box).forEach(function(s) { s.addEventListener('change', draw); });
     draw();
   });
 })();

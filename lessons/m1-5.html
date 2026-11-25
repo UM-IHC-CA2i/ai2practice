@@ -7,12 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-<link rel="stylesheet" href="../assets/css/lesson-layout.css?v=20261111c">
-<link rel="stylesheet" href="assets/lessons.css?v=20261111c">
-<link rel="stylesheet" href="assets/m1.css?v=20261111c">
-<link rel="stylesheet" href="assets/interactives.css?v=20261111c">
-<link rel="stylesheet" href="../assets/css/theme.css?v=20261111c">
-<link rel="stylesheet" href="../assets/css/progress.css?v=20261111c" data-ai2-progress-style="1">
+<link rel="stylesheet" href="../assets/css/lesson-layout.css?v=20261124c">
+<link rel="stylesheet" href="assets/lessons.css?v=20261124c">
+<link rel="stylesheet" href="assets/m1.css?v=20261124c">
+<link rel="stylesheet" href="assets/interactives.css?v=20261124c">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261124c">
+<link rel="stylesheet" href="../assets/css/progress.css?v=20261124c" data-ai2-progress-style="1">
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>/* Hide the old top bar and make room for the course outline before first paint (progress.js builds the outline). */try{var c=document.documentElement.classList;c.add('ai2-ol-pre');if(matchMedia('(min-width: 1100px)').matches&&localStorage.getItem('ai2practice_outline_v1')!=='closed')c.add('ai2-ol-pre-open');}catch(e){}</script>
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -91,11 +91,11 @@
     <p>The same trick works on medical images. Researchers made changes invisible to people that flipped chest X-ray, eye and skin models from "normal" to "disease" and back (<a href="https://doi.org/10.1126/science.aaw4399" target="_blank" rel="noopener">Finlayson et al., <em>Science</em> 2019</a>). Deliberate attacks like this are rare in hospitals. The point is what it shows: a model does not see an image the way you do, so a small, ordinary difference, such as a new scanner setting or image processing step, can matter far more to it than you would expect.</p>
 
     <h3>An ordinary difference: a new scanner</h3>
-    <p>When a department changes X-ray equipment, the patients stay the same but the images do not. The biggest difference is usually <strong>image processing</strong>: every manufacturer's software turns the raw signal from the detector into the film you see, and each uses its own contrast curve, edge sharpening and noise reduction. <strong>Exposure settings</strong> (the voltage and dose the technologist chooses) change contrast and how grainy the film looks. <strong>Resolution</strong> differs too: the size of the detector's pixels, and how the image is shrunk to the small size the model takes in. Finally, <strong>positioning</strong> matters: an upright film taken from behind (PA) and a portable film taken from the front with the patient lying down (AP) differ in heart size, where air and fluid collect and what is in the frame.</p>
+    <p>When a department changes X-ray equipment, the patients stay the same but the images do not. The biggest difference is usually <strong>image processing</strong>: every manufacturer's software turns the raw signal from the detector into the film you see, and each uses its own brightness curve (how each gray level from the detector is mapped to a shade on the film), edge sharpening and noise reduction. <strong>Exposure settings</strong> (the voltage and dose the technologist chooses) change how dark and how grainy the film looks. <strong>Resolution</strong> differs too: the size of the detector's pixels, and how the image is shrunk to the small size the model takes in. Finally, <strong>positioning</strong> matters: an upright film taken from behind (PA) and a portable film taken from the front with the patient lying down (AP) differ in heart size, where air and fluid collect and what is in the frame.</p>
 
     <div class="mi-box">
       <div class="mi-box-title">Interactive</div>
-      <p class="mi-box-intro">This demo uses a real chest X-ray model (DenseNet-121 from the open-source TorchXRayVision project, trained on hundreds of thousands of chest X-rays) on a normal chest X-ray. The slider applies one change: the edge sharpening and contrast curve, the part of image processing that differs most between manufacturers. Every score was produced by running the model on exactly the film you see. The strongest settings go a little beyond what a manufacturer would ship, to make the effect easy to see.</p>
+      <p class="mi-box-intro">This demo uses a real chest X-ray model (DenseNet-121 from the open-source TorchXRayVision project, trained on hundreds of thousands of chest X-rays) on a normal chest X-ray. The slider applies one change: vendor processing, made of edge sharpening plus a brightness curve, the part of image processing that differs most between manufacturers. Every score was produced by running the model on exactly the film you see. The strongest settings go a little beyond what a manufacturer would ship, to make the effect easy to see.</p>
       <div class="mi-scan" data-src="images/m1/scanner/"></div>
     </div>
 
@@ -200,6 +200,31 @@
     </figure>
   </section>
 
+  <section class="les-section" id="explain">
+    <h2>Looking inside: explainable AI</h2>
+    <p>Grad-CAM, the method behind Figure 2, is one of many ways to ask a model why it gave an answer. Together these are called <strong>explainable AI (XAI)</strong>: methods that help a person see what a model relied on, how sure it is, or which past examples it resembles. A recent review sorted the methods used in radiology into five families. Tap a part of the wheel to see what each family shows, an example from radiology, and its limits.</p>
+    <div class="m1-rings m1-xai m1-wide">
+      <svg class="m1-venn" viewBox="0 0 400 400" role="group" aria-label="Five families of explainable AI in radiology. Tap a family.">
+        <path class="vr x-sal" data-k="sal" tabindex="0" role="button" aria-label="Saliency or attribution" d="M203.3 10.0 A190 190 0 0 1 379.6 138.1 L268.1 176.6 A72 72 0 0 0 201.3 128.0 Z"/>
+        <path class="vr x-per" data-k="per" tabindex="0" role="button" aria-label="Perturbation-based" d="M381.7 144.4 A190 190 0 0 1 314.3 351.7 L243.3 257.5 A72 72 0 0 0 268.9 178.9 Z"/>
+        <path class="vr x-pro" data-k="pro" tabindex="0" role="button" aria-label="Prototype-based" d="M309.0 355.6 A190 190 0 0 1 91.0 355.6 L158.7 259.0 A72 72 0 0 0 241.3 259.0 Z"/>
+        <path class="vr x-con" data-k="con" tabindex="0" role="button" aria-label="Concept-based" d="M85.7 351.7 A190 190 0 0 1 18.3 144.4 L131.1 178.9 A72 72 0 0 0 156.7 257.5 Z"/>
+        <path class="vr x-unc" data-k="unc" tabindex="0" role="button" aria-label="Uncertainty" d="M20.4 138.1 A190 190 0 0 1 196.7 10.0 L198.7 128.0 A72 72 0 0 0 131.9 176.6 Z"/>
+        <circle cx="200" cy="200" r="70" fill="#fff"/>
+        <g class="v-txt" aria-hidden="true"><text x="278" y="89">Saliency /</text><text x="278" y="107">attribution</text><text x="326" y="246">Perturbation</text><text x="200" y="337">Prototype</text><text x="74" y="246">Concept</text><text x="122" y="98">Uncertainty</text><text x="200" y="196" class="v-big">Explainable</text><text x="200" y="216" class="v-big">AI</text></g>
+      </svg>
+      <div class="m1-ring-info" aria-live="polite">
+        <div data-k="sal"><h3>Saliency or attribution maps</h3><p><strong>What it shows:</strong> a heatmap of which pixels pushed the model toward its answer. <strong>Grad-CAM</strong> (gradient-weighted class activation mapping) checks how the score would change if each region of the image changed slightly. <strong>LRP</strong> (layer-wise relevance propagation) passes the score backward through the network's layers to the pixels. <strong>Integrated gradients</strong> adds up each pixel's effect as the image fades in from black.</p><p><strong>Radiology example:</strong> the two heatmaps in Figure 2 above.</p><p><strong>Limits:</strong> the maps are blurry, different methods can give different maps for the same image, and a map on the right spot does not prove the model used the right reason.</p></div>
+        <div data-k="per"><h3>Perturbation-based methods</h3><p><strong>What it shows:</strong> what happens to the score when parts of the image are hidden or changed (a change like this is called a <strong>perturbation</strong>). <strong>Occlusion</strong> slides a gray patch across the image; where covering it drops the score most is what the model relied on. <strong>LIME</strong> (local interpretable model-agnostic explanations) makes many slightly altered copies of one image and fits a simple, readable model that copies the big model's answers for that one image.</p><p><strong>Radiology example:</strong> cover the chest tube on a pneumothorax film. If the score falls, the model may be using the tube as a shortcut, as in "Spot the shortcut" above.</p><p><strong>Limits:</strong> slow, because the model has to run many times; a gray patch is itself an odd-looking image, so the model may react to the patch; results change with patch size.</p></div>
+        <div data-k="pro"><h3>Prototype-based methods</h3><p><strong>What it shows:</strong> "this looks like that." The model compares parts of the new image with typical examples, called <strong>prototypes</strong>, that it learned during training. <strong>Prototype networks</strong> are built to answer this way. <strong>Case retrieval</strong> shows the most similar past cases whose diagnosis is already known.</p><p><strong>Radiology example:</strong> next to a breast lesion, the tool shows three past mammograms with confirmed cancer that look similar. This is close to how radiologists reason from experience.</p><p><strong>Limits:</strong> looking alike is not the same as having the same disease; the past cases may come from other scanners or patient groups; the model has to be designed this way from the start.</p></div>
+        <div data-k="con"><h3>Concept-based methods</h3><p><strong>What it shows:</strong> whether the model uses ideas a radiologist would recognize, such as "spiculated margin" (spiky edges, a warning sign in a lung nodule) or "calcification." <strong>TCAV</strong> (testing with concept activation vectors) takes examples of a concept that people have labeled and measures how much that concept pushes the model's answer. <strong>ACE</strong> (automated concept extraction) finds possible concepts on its own by grouping similar image patches.</p><p><strong>Radiology example:</strong> checking that a lung nodule model's "cancer" score rises with spiculated margins and not with the hospital's text marker.</p><p><strong>Limits:</strong> someone has to label examples of each concept; a link between a concept and the score does not prove the model uses it as a reason; automatically found concepts may mean nothing to a person.</p></div>
+        <div data-k="unc"><h3>Uncertainty estimates</h3><p><strong>What it shows:</strong> how sure the model is, so it can say "I am not sure about this one." <strong>Bayesian neural networks</strong> learn a range of likely settings instead of a single one. <strong>MC dropout</strong> (Monte Carlo dropout) runs the model many times with random parts switched off and checks how much the answers vary. <strong>Ensembles</strong> train several models and compare their answers. Wide disagreement means high uncertainty.</p><p><strong>Radiology example:</strong> a film from an unfamiliar scanner, like the one in the scanner demo, is flagged as uncertain and sent to a radiologist first.</p><p><strong>Limits:</strong> the uncertainty estimate can itself be wrong under dataset shift; it takes more computing; it says how sure the model is, not why.</p></div>
+      </div>
+    </div>
+    <p class="m1-venn-cite">Wheel adapted from Figure 2 of <a href="https://www.sciencedirect.com/science/article/pii/S3050577126000290" target="_blank" rel="noopener">a 2026 review of explainable AI in radiology</a> (ScienceDirect).</p>
+    <p>No family gives a full answer on its own. A heatmap shows where, a prototype shows "like what," a concept shows "because of what," and an uncertainty estimate shows "how sure." Use them as clues to check against the image, never as proof that the model is right.</p>
+  </section>
+
   <section class="les-section" id="name">
     <h2>Try it: name the problem</h2>
     <div class="mi-box">
@@ -289,6 +314,7 @@
       <li><a href="https://doi.org/10.1073/pnas.1919012117" target="_blank" rel="noopener">Larrazabal et al. 2020</a> <small>sex imbalance in chest X-ray training data</small></li>
       <li><a href="https://github.com/mlmed/torchxrayvision" target="_blank" rel="noopener">TorchXRayVision</a> <small>the open chest X-ray models used in the scanner demo</small></li>
       <li><a href="https://doi.org/10.1038/s41591-021-01595-0" target="_blank" rel="noopener">Seyyed-Kalantari et al. 2021</a> <small>underdiagnosis in chest X-ray AI</small></li>
+      <li><a href="https://pubs.rsna.org/journal/ai" target="_blank" rel="noopener">Radiology: Artificial Intelligence</a> <small>(RSNA journal; research on how imaging AI performs and fails)</small></li>
     </ul>
     <p class="m1-credits">Panda photo: "Giant panda eating bamboo" by Kevin Dooley, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>; cropped, resized and changed by the ResNet-50 attack described above. Chest X-ray: "Deep sulcus sign" by Hellerhoff, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; resized, and with a heatmap added in Figure 2. Normal chest X-ray: "Normal posteroanterior (PA) chest radiograph (X-ray)", Wikimedia Commons, CC0; cropped, resized and processed for the scanner demo and Figure 2.</p>
   </section>
@@ -300,11 +326,11 @@
   <a href="../modules/ai-fundamentals.html" class="btn btn-accent" id="les-next">Back to Module 1 overview &rarr;</a>
 </div>
 
-<script src="../assets/js/progress.js?v=20261111c" data-ai2-progress-loader="1"></script>
-<script src="../assets/js/shared.js?v=20261111c"></script>
-<script src="assets/lessons.js?v=20261111c"></script>
-<script src="assets/knowledge-check.js?v=20261111c"></script>
-<script src="assets/interactives.js?v=20261111c"></script>
-<script src="assets/m1-interactives.js?v=20261111c"></script>
+<script src="../assets/js/progress.js?v=20261124c" data-ai2-progress-loader="1"></script>
+<script src="../assets/js/shared.js?v=20261124c"></script>
+<script src="assets/lessons.js?v=20261124c"></script>
+<script src="assets/knowledge-check.js?v=20261124c"></script>
+<script src="assets/interactives.js?v=20261124c"></script>
+<script src="assets/m1-interactives.js?v=20261124c"></script>
 </body>
 </html>

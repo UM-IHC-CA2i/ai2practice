@@ -79,9 +79,9 @@ The course is one route with three core modules, a quiz at each end and two opti
     </td>
     <td>
       2.1 What Radiology Is<br>
-      2.2 Images as Data<br>
+      2.2 The Radiology Report<br>
       2.3 The Journey of a Scan<br>
-      2.4 Reading a Radiology Report
+      2.4 Images as Data
     </td>
     <td>
       3.1 AI in Radiology &amp; Medicine<br>

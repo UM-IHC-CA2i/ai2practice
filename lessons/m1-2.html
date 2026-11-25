@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-<link rel="stylesheet" href="../assets/css/lesson-layout.css?v=20261111c">
-<link rel="stylesheet" href="assets/lessons.css?v=20261111c">
-<link rel="stylesheet" href="assets/m1.css?v=20261111c">
-<link rel="stylesheet" href="../assets/css/theme.css?v=20261111c">
-<link rel="stylesheet" href="../assets/css/progress.css?v=20261111c" data-ai2-progress-style="1">
+<link rel="stylesheet" href="../assets/css/lesson-layout.css?v=20261124c">
+<link rel="stylesheet" href="assets/lessons.css?v=20261124c">
+<link rel="stylesheet" href="assets/m1.css?v=20261124c">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261124c">
+<link rel="stylesheet" href="../assets/css/progress.css?v=20261124c" data-ai2-progress-style="1">
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>/* Hide the old top bar and make room for the course outline before first paint (progress.js builds the outline). */try{var c=document.documentElement.classList;c.add('ai2-ol-pre');if(matchMedia('(min-width: 1100px)').matches&&localStorage.getItem('ai2practice_outline_v1')!=='closed')c.add('ai2-ol-pre-open');}catch(e){}</script>
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -78,28 +78,7 @@
     </div>
 
     <p>Some models use one kind of data; others combine several, such as a chest X-ray plus the patient's age and lab results. Data that fits neatly into rows and columns, like the table, is called <strong>structured data</strong>. Text, images, sound and signals are <strong>unstructured</strong>: there is no ready-made column for "the finding," so they take more work to use, often a model of their own.</p>
-  </section>
-
-  <section class="les-section" id="pixels">
-    <h2>Pictures: more pixels, more numbers</h2>
-    <p>Images are the main kind of data in radiology, so look a little closer. The same picture can be stored with a few pixels or with many. Pick a size.</p>
-
-    <div class="m1-dl">
-      <div class="m1-dl-res">
-        <canvas id="dl-res" role="img" aria-label="A simple landscape with a sun, hills and a tree, drawn with the number of pixels you choose"></canvas>
-        <div>
-          <p class="m1-dl-med" style="margin:0 0 8px">Pixels along each side</p>
-          <div class="m1-dl-seg" id="dl-res-seg" role="group" aria-label="Pixels along each side"></div>
-          <div class="m1-dl-stats">
-            <div><b id="dl-res-px">256</b><small id="dl-res-dim">pixels</small></div>
-            <div><b id="dl-res-n">768</b><small>numbers (3 per pixel)</small></div>
-          </div>
-          <p class="m1-dl-med" id="dl-res-cap" aria-live="polite"></p>
-        </div>
-      </div>
-    </div>
-
-    <p>More pixels show more detail, but every pixel adds numbers to store and to process. Medical images are mostly gray, so they store one brightness number per pixel instead of three. Even so, a chest X-ray has several million pixels, and a CT scan is a stack of hundreds of images. Module 2 explains how these images are made.</p>
+    <p>Images are the main kind of data in radiology. As the Image tab above showed, a picture is a grid of tiny squares called <strong>pixels</strong>, and each pixel is stored as numbers. More pixels show more detail, but every pixel adds numbers to store and to process. Medical images are mostly gray, so they store one brightness number per pixel instead of three. Even so, a chest X-ray has several million pixels, and a CT scan is a stack of hundreds of images. Module 2 explains how these images are made.</p>
   </section>
 
   <section class="les-section" id="labels">
@@ -198,7 +177,8 @@
   <section class="les-section" id="further">
     <h2>Go further (optional)</h2>
     <ul class="m1-links">
-      <li><a href="m2-3.html">Lesson 2.3</a> <small>covers medical images, pixels and the DICOM file format in more depth</small></li>
+      <li><a href="m2-4.html">Lesson 2.4</a> <small>covers medical images, pixels and the DICOM file format in more depth</small></li>
+      <li><a href="https://www.rsna.org/artificial-intelligence/ai-image-challenge" target="_blank" rel="noopener">RSNA AI challenges</a> <small>(RSNA; competitions built on large, expert-labeled imaging datasets)</small></li>
     </ul>
     <p>Next lesson: how a model like PTX-Detect learns from this data.</p>
     <p class="m1-credits">Chest X-rays from Wikimedia Commons. Lung mass: "Lung cancer in xray" by Dr. Charalampos Gkouvas (Harrygouvas), <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>; made gray, arrows removed and cropped for this lesson. Normal: "Normal posteroanterior (PA) chest radiograph (X-ray)", CC0; cropped. Nodule with box: "Thorax pa peripheres Bronchialcarcinom li OF markiert" by Lange123, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p>
@@ -211,10 +191,10 @@
   <a href="m1-3.html" class="btn btn-accent" id="les-next">Next: How Models Learn &rarr;</a>
 </div>
 
-<script src="../assets/js/progress.js?v=20261111c" data-ai2-progress-loader="1"></script>
-<script src="../assets/js/shared.js?v=20261111c"></script>
-<script src="assets/lessons.js?v=20261111c"></script>
-<script src="assets/knowledge-check.js?v=20261111c"></script>
-<script src="assets/m1-data.js?v=20261111c"></script>
+<script src="../assets/js/progress.js?v=20261124c" data-ai2-progress-loader="1"></script>
+<script src="../assets/js/shared.js?v=20261124c"></script>
+<script src="assets/lessons.js?v=20261124c"></script>
+<script src="assets/knowledge-check.js?v=20261124c"></script>
+<script src="assets/m1-data.js?v=20261124c"></script>
 </body>
 </html>

@@ -12,15 +12,15 @@ const MODELS = {
   segment: '/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite',
 };
 const MODES = {
-  classify: { title: 'Name it', samples: ['dog', 'banana', 'xray'],
+  classify: { task: 'Image classification', title: 'Name it', samples: ['dog', 'banana', 'xray'],
     text: 'This model learned from about a million labeled photos sorted into 1,000 everyday categories, like "Labrador retriever," "banana" or "laptop." It names the main thing in the picture. Try the chest X-ray: X-rays are not one of its 1,000 categories.' },
-  detect: { title: 'Find objects', samples: ['desk', 'headphones', 'dogroom'],
+  detect: { task: 'Object detection', title: 'Find objects', samples: ['desk', 'headphones', 'dogroom'],
     text: 'Instead of one name for the whole picture, this model draws a box around each thing it recognizes, from 80 common categories like person, cup, laptop and dog. This is called object detection. Look at what it misses: there is food on the desk.' },
-  hand: { title: 'Hand points', samples: ['hand', 'peace', 'thumbsup'],
+  hand: { task: 'Keypoint detection (hands)', title: 'Hand points', samples: ['hand', 'peace', 'thumbsup'],
     text: 'This model finds 21 points on each hand: the wrist and every knuckle and fingertip. It learned them from tens of thousands of hand photos that people marked up point by point. Gesture controls and sign-language apps build on models like this.' },
-  face: { title: 'Face points', samples: ['headphones', 'selfie', 'desk'],
+  face: { task: 'Keypoint detection (faces)', title: 'Face points', samples: ['headphones', 'selfie', 'desk'],
     text: 'This model places 478 points on each face, enough to outline the eyes, lips and jaw. Phone camera filters use the same kind of model. Try the group photo: how many faces does it find?' },
-  segment: { title: 'Cut out', samples: ['selfie', 'man', 'desk'],
+  segment: { task: 'Image segmentation', title: 'Cut out', samples: ['selfie', 'man', 'desk'],
     text: 'Segmentation means labeling every single pixel. This model sorts each pixel into hair, face, skin, clothes or background. Video calls use the same idea to blur your background. Look closely at the desk photo: what did it decide the laptop keyboard was?' },
 };
 const SRC = { dog: 'dog.jpg', banana: 'banana.jpg', xray: 'xray.jpg', desk: 'desk.jpg', headphones: 'headphones.jpg', dogroom: 'dogroom.jpg',
@@ -129,7 +129,7 @@ function setThumbs(active) { lab.querySelectorAll('.m1-thumb').forEach(b => b.se
 function setMode(m) {
   mode = m; const cfg = MODES[m];
   lab.querySelectorAll('.m1-lab-tab').forEach(t => t.setAttribute('aria-selected', t.dataset.m === m));
-  $('lab-title').textContent = cfg.title; $('lab-text').textContent = cfg.text;
+  $('lab-task').textContent = cfg.task; $('lab-title').textContent = cfg.title; $('lab-text').textContent = cfg.text;
   $('lab-thumbs').innerHTML = cfg.samples.map(s => `<button class="m1-thumb" data-s="${s}" aria-label="Sample: ${LABEL[s]}" title="${LABEL[s]}"><img src="${img(s)}" alt=""></button>`).join('');
   lab.querySelectorAll('.m1-thumb').forEach(b => b.onclick = () => { setThumbs(b.dataset.s); show(img(b.dataset.s)); });
   setThumbs(cfg.samples[0]); show(img(cfg.samples[0]));
@@ -137,4 +137,4 @@ function setMode(m) {
 lab.querySelectorAll('.m1-lab-tab').forEach(t => t.onclick = () => setMode(t.dataset.m));
 // start the first model only when the lab scrolls into view
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setMode('classify'); } }, { rootMargin: '200px' }).observe(lab);
-$('lab-title').textContent = MODES.classify.title; $('lab-text').textContent = MODES.classify.text;
+$('lab-task').textContent = MODES.classify.task; $('lab-title').textContent = MODES.classify.title; $('lab-text').textContent = MODES.classify.text;

@@ -17,7 +17,7 @@
   //   .dt-explorer   tabbed Data Types explorer (1.3)
   //   .m1-spec       rule-or-learned spectrum with tappable tools (1.1)
   //   .m1-fit        fit-a-line demo (1.1)
-  //   .m1-rings      nested AI / ML / DL / generative rings (1.1)
+  //   .m1-rings      tappable diagram + info panel (1.1 AI terms, 1.5 explainable AI wheel)
   //   (the 1.1 vision lab lives in vision-lab.js)
 
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -333,14 +333,14 @@
   // ── Different scanner (1.5) ──
   // <div class="mi-scan" data-src="images/m1/scanner/"></div>. Images and scores come from
   // planning/scripts/make_m1_5_scanner.py: torchxrayvision DenseNet outputs on the exact PNGs shown
-  // (0.5 = the model's own cutoff). One filter: edge sharpening + steeper contrast curve.
+  // (0.5 = the model's own cutoff). One filter (vendor processing): edge sharpening + S-shaped brightness curve.
   all('.mi-scan').forEach(function(box) {
     var src = box.getAttribute('data-src');
     // [fracture, pneumothorax, every finding above the cutoff] for each strength
     var R = [[0.029,0.111,[]],[0.055,0.122,[]],[0.371,0.46,["Emphysema"]],[0.528,0.51,["Fracture","Pneumothorax","Enlarged Cardiomediastinum","Emphysema","Nodule"]],[0.53,0.505,["Fracture","Pneumothorax","Emphysema"]]];
     var LV = ['Off (original)', 'Low', 'Medium', 'High', 'Very high'];
     box.innerHTML =
-      '<div class="mi-thresh-top"><label for="scan-k">Edge sharpening and contrast</label>' +
+      '<div class="mi-thresh-top"><label for="scan-k">Vendor processing (sharpening + brightness curve)</label>' +
         '<input id="scan-k" type="range" min="0" max="4" step="1" value="0"><span class="mi-thresh-val"></span></div>' +
       '<div class="mi-adv-panels mi-scan-panels">' +
         '<figure><img alt="A normal chest X-ray, as first processed" src="' + src + 'film-0.png" width="448" height="448"><figcaption>Original film</figcaption></figure>' +
@@ -353,14 +353,14 @@
       var k = +range.value, r = R[k];
       val.textContent = LV[k];
       img.src = src + 'film-' + k + '.png';
-      img.alt = 'The same normal chest X-ray with ' + LV[k].toLowerCase() + ' edge sharpening and contrast';
+      img.alt = 'The same normal chest X-ray with ' + LV[k].toLowerCase() + ' vendor processing (edge sharpening and brightness curve)';
       bars.innerHTML = [['Fracture', r[0]], ['Pneumothorax', r[1]]].map(function(t) {
         return '<div class="mi-adv-bar' + (t[1] > 0.5 ? ' wrong top' : '') + '"><span>' + t[0] + '</span>' +
           '<div class="mi-meter-bar mi-scan-meter"><div class="mi-meter-fill" style="width:' + t[1] * 100 + '%"></div></div><b>' + t[1].toFixed(2) + '</b></div>';
       }).join('') + '<p class="mi-scan-flag"><b>Findings flagged:</b> ' + (r[2].length ? r[2].join(', ').replace(/_/g, ' ') : 'none') + '</p>';
       note.textContent = !k ? 'The model is a real one (DenseNet-121, trained on hundreds of thousands of chest X-rays). Each score runs from 0 to 1, and above 0.5 (the line) the model flags the finding. This film is normal, and nothing is flagged. Move the slider.'
         : k < 3 ? 'The patient and the lungs are exactly the same; only the processing changed. Watch the fracture and pneumothorax scores.'
-        : 'The film is still normal, and a radiologist would still read it as normal. The model now flags a fracture and a pneumothorax. Nothing in the patient changed: only the sharpening and contrast, the kind of difference you get between two vendors\' software.';
+        : 'The film is still normal, and a radiologist would still read it as normal. The model now flags a fracture and a pneumothorax. Nothing in the patient changed: only the sharpening and brightness curve, the kind of difference you get between two vendors\' software.';
     }
     range.addEventListener('input', draw);
     draw();
@@ -502,18 +502,21 @@
     draw(+range.value);
   });
 
-  // ── Nested rings ──
-  // <div class="m1-rings"> <button class="m1-ring m1-r1" data-k="ai">...nested <span class="m1-ring" data-k="ml">...</button>
+  // ── Terms diagram ──
+  // <div class="m1-rings"> <svg class="m1-venn"> shapes with data-k ... </svg>
   //   <div class="m1-ring-info"><div data-k="ai">...</div> ...</div></div>
   all('.m1-rings').forEach(function(box) {
-    var rings = all('.m1-ring', box), infos = all('.m1-ring-info [data-k]', box);
+    var rings = all('.m1-venn [data-k]', box), infos = all('.m1-ring-info [data-k]', box);
     function show(k) {
       rings.forEach(function(r) { r.classList.toggle('on', r.getAttribute('data-k') === k); });
       infos.forEach(function(i) { i.classList.toggle('on', i.getAttribute('data-k') === k); });
     }
-    box.querySelector('.m1-r1').addEventListener('click', function(e) {
-      var t = e.target.closest('[data-k]'); if (t) show(t.getAttribute('data-k'));
+    rings.forEach(function(r) {
+      r.addEventListener('click', function() { show(r.getAttribute('data-k')); });
+      r.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(r.getAttribute('data-k')); }
+      });
     });
-    show('ai');
+    show(rings[0].getAttribute('data-k'));
   });
 })();

@@ -24,9 +24,9 @@
   </script>
 <!-- /AI2PRACTICE SEO -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="assets/css/site.css?v=20261111c" />
-  <link rel="stylesheet" href="assets/css/theme.css?v=20261111c" />
-  <link rel="stylesheet" href="assets/css/home.css?v=20261111c" />
+  <link rel="stylesheet" href="assets/css/site.css?v=20261124c" />
+  <link rel="stylesheet" href="assets/css/theme.css?v=20261124c" />
+  <link rel="stylesheet" href="assets/css/home.css?v=20261124c" />
   <script>(function(r){r.classList.add('js');try{if(sessionStorage.getItem('ai2practice_home_seen'))r.classList.add('seen');else r.classList.add('loading');sessionStorage.setItem('ai2practice_home_seen','1');}catch(e){}})(document.documentElement);</script>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
@@ -57,7 +57,7 @@
 <header class="site-header"><div class="shell navbar">
   <a class="brand brand-logo" href="index.html" aria-label="AI2Practice home"><img src="images/ai2practice-logo.svg" alt="AI2Practice" /></a>
   <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
-  <nav aria-label="Primary"><ul class="nav-links"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="curriculum.html">Curriculum</a></li><li class="nav-drop"><button type="button" class="nav-drop-toggle" aria-expanded="false">Specializations</button><div class="nav-drop-menu"><a href="pages/research-lab.html"><strong>Research Lab</strong><small>Hands-on research &amp; technical skills</small></a><a href="pages/adoption-governance.html"><strong>Leadership</strong><small>Strategy, evaluation, implementation &amp; stewardship</small></a></div></li><li class="nav-drop"><button type="button" class="nav-drop-toggle" aria-expanded="false">Resources</button><div class="nav-drop-menu"><a href="tracker.html"><strong>AI Tool Tracker</strong><small>FDA-list context &amp; teaching examples</small></a><a href="pages/brief.html"><strong>AI2Practice Brief</strong><small>Updates &amp; commentary</small></a><a href="pages/glossary.html"><strong>Module 2 Glossary</strong><small>Radiology terms in plain words</small></a><a href="pages/educators.html"><strong>For Educators</strong><small>Teaching paths &amp; assignments</small></a></div></li><li><a href="about.html">About</a></li></ul></nav>
+  <nav aria-label="Primary"><ul class="nav-links"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="curriculum.html">Curriculum</a></li><li class="nav-drop"><button type="button" class="nav-drop-toggle" aria-expanded="false">Specializations</button><div class="nav-drop-menu"><a href="pages/research-lab.html"><strong>Research Lab</strong><small>Hands-on research &amp; technical skills</small></a><a href="pages/adoption-governance.html"><strong>Leadership</strong><small>Strategy, evaluation, implementation &amp; stewardship</small></a></div></li><li class="nav-drop"><button type="button" class="nav-drop-toggle" aria-expanded="false">Resources</button><div class="nav-drop-menu"><a href="tracker.html"><strong>AI Tool Tracker</strong><small>FDA-list context &amp; teaching examples</small></a><a href="pages/brief.html"><strong>AI2Practice Brief</strong><small>Updates &amp; commentary</small></a><a href="pages/glossary.html"><strong>Module 2 Glossary</strong><small>Radiology terms in plain words</small></a><a href="pages/resources.html"><strong>Other Resources</strong><small>RSNA, SIIM &amp; ACR offerings</small></a><a href="pages/educators.html"><strong>For Educators</strong><small>Teaching paths &amp; assignments</small></a></div></li><li><a href="about.html">About</a></li></ul></nav>
 </div></header>
 <main id="main">
 <section class="hero">
@@ -283,7 +283,7 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/js/site.js?v=20261111c"></script>
+<script src="assets/js/site.js?v=20261124c"></script>
 <script>
 (function(){
   var root=document.documentElement; root.classList.add('js');
@@ -293,7 +293,7 @@
 
   var MODS=[
     {k:'m1',n:1,title:'Fundamentals of AI',q:'What is AI, and how does it work clinically?',href:'modules/ai-fundamentals.html',img:'lessons/images/m1/nested-ai.png',alt:'Nested circles: AI, machine learning, deep learning',items:['AI Around You','How Models Learn','Data & Labels','Measuring Performance','Limits & Failures']},
-    {k:'m2',n:2,title:'Radiology Basics',q:'What is radiology, and how does an image become data?',href:'modules/informatics.html',img:'lessons/images/m2/planes-3d.png',alt:'The three imaging planes',items:['What Radiology Is','The Journey of a Scan','Images as Data','Reading a Radiology Report']},
+    {k:'m2',n:2,title:'Radiology Basics',q:'What is radiology, and how does an image become data?',href:'modules/informatics.html',img:'lessons/images/m2/planes-3d.png',alt:'The three imaging planes',items:['What Radiology Is','The Radiology Report','The Journey of a Scan','Images as Data']},
     {k:'m3',n:3,title:'AI in Clinical Practice',q:'How does AI affect clinical practice?',href:'modules/clinical-practice.html',img:'lessons/images/m3/role-shift.png',alt:'How the radiologist role shifts with AI',items:['AI in Radiology & Medicine','Does It Work, and Is It Worth It?','Thinking With AI','Responsibility & Patients','The Future of AI in Radiology']}
   ];
   function lessonHref(m,i){return 'lessons/'+m.k+'-'+(i+1)+'.html';}
@@ -412,7 +412,7 @@
       q:{t:'A model trained at one hospital does worse at another. The likeliest cause?',o:['The new images differ from its training data','The model forgot what it learned','The second hospital has fewer images'],a:0,x:'Dataset shift: scanners, patients and protocols change, and the model never saw them. Lesson 1.5.'},
       p:{f:3,d:'Last opened 2 days ago'}},
     m2:{fig:'pixels',scene:'ct',out:'Describe how a scan is made, why an image is a grid of numbers and how to read a report.',
-      q:{t:'On a CT image, what does each pixel’s number describe?',o:['How much the tissue absorbs X-rays','The colour of the tissue','How deep the tissue lies'],a:0,x:'Hounsfield units: air is about −1000, water 0, bone several hundred. Lesson 2.3.'},
+      q:{t:'On a CT image, what does each pixel’s number describe?',o:['How much the tissue absorbs X-rays','The colour of the tissue','How deep the tissue lies'],a:0,x:'Hounsfield units: air is about −1000, water 0, bone several hundred. Lesson 2.4.'},
       p:{f:0,d:'Opens after Module 1, or skip ahead'}},
     m3:{wip:'Coming soon',fig:'screen',scene:'second',out:'Judge whether an AI tool works, use it without over-trusting it and talk about it with patients.',
       q:{t:'An AI tool calls a chest film normal, but you see a subtle opacity. What do you do?',o:['Report what you see and note the disagreement','Trust the tool; it is FDA-cleared','Leave the finding out'],a:0,x:'The tool supports the reader; the radiologist signs the report. Lesson 3.4.'},
@@ -534,7 +534,7 @@
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="assets/js/figures3d.js?v=20261111c"></script>
+<script type="module" src="assets/js/figures3d.js?v=20261124c"></script>
 <script>
   // figures3d.js loads after the panel's first fill, so mount whatever 3D slot is already there
   document.addEventListener('ai2practice:figures3d-ready',function(){ document.querySelectorAll('#panel [data-scene],.trow-fig[data-scene]').forEach(window.AI2Figures3D.mount); });

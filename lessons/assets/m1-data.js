@@ -1,5 +1,5 @@
 /* Lesson 1.2 (Data & Labels): the "everything becomes numbers" converter,
-   the pixel slider, the storage-size bars and labeling real chest X-rays. */
+   the storage-size bars and labeling real chest X-rays. */
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
@@ -164,38 +164,6 @@
     });
     addEventListener('resize', () => { if (cur === 'sound') drawWave(); if (cur === 'signal') drawSig(); });
     show('table');
-  }
-
-  /* ── Pixel slider ── */
-  const res = $('dl-res');
-  if (res) {
-    const seg = $('dl-res-seg'), px = $('dl-res-px'), num = $('dl-res-n'), cap = $('dl-res-cap');
-    const src = document.createElement('canvas'); src.width = src.height = 256;
-    const s = src.getContext('2d');
-    s.fillStyle = '#cfe6f5'; s.fillRect(0, 0, 256, 256);
-    s.fillStyle = '#f2b632'; s.beginPath(); s.arc(180, 70, 34, 0, 7); s.fill();
-    s.fillStyle = '#5a9b6b'; s.beginPath(); s.moveTo(0, 190); s.quadraticCurveTo(70, 120, 150, 180); s.quadraticCurveTo(210, 220, 256, 170); s.lineTo(256, 256); s.lineTo(0, 256); s.fill();
-    s.fillStyle = '#3d7a50'; s.beginPath(); s.moveTo(0, 230); s.quadraticCurveTo(120, 180, 256, 235); s.lineTo(256, 256); s.lineTo(0, 256); s.fill();
-    s.fillStyle = '#7a4a2a'; s.fillRect(60, 140, 8, 40); s.fillStyle = '#2f6b42'; s.beginPath(); s.arc(64, 132, 20, 0, 7); s.fill();
-    const caps = { 4: 'Just colored blocks.', 8: 'Still hard to tell what it is.', 16: 'Now you can make out a sun and hills.', 32: 'Clearly a landscape.', 64: 'Smooth edges.', 128: 'Fine detail. A phone photo is about 4000 &times; 3000.' };
-    seg.innerHTML = [4, 8, 16, 32, 64, 128].map(k => `<button type="button" aria-pressed="${k === 16}" data-k="${k}">${k}</button>`).join('');
-    const draw = k => {
-      const small = document.createElement('canvas'); small.width = small.height = k;
-      small.getContext('2d').drawImage(src, 0, 0, k, k);
-      res.width = res.height = 256; const x = res.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(small, 0, 0, 256, 256);
-      if (k <= 16) { // show the grid so each pixel reads as one square
-        x.strokeStyle = 'rgba(255,255,255,0.45)'; x.lineWidth = 1; x.beginPath();
-        for (let i = 1; i < k; i++) { const p = Math.round(i * 256 / k) + 0.5; x.moveTo(p, 0); x.lineTo(p, 256); x.moveTo(0, p); x.lineTo(256, p); }
-        x.stroke();
-      }
-      px.textContent = (k * k).toLocaleString(); num.textContent = (k * k * 3).toLocaleString();
-      $('dl-res-dim').innerHTML = `pixels (${k} &times; ${k})`; cap.innerHTML = caps[k];
-    };
-    seg.onclick = e => {
-      const b = e.target.closest('[data-k]'); if (!b) return;
-      seg.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); draw(+b.dataset.k);
-    };
-    draw(16);
   }
 
   /* ── Size bars ── */

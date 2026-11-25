@@ -7,13 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-<link rel="stylesheet" href="../assets/css/lesson-layout.css?v=20261111c">
-<link rel="stylesheet" href="assets/lessons.css?v=20261111c">
-<link rel="stylesheet" href="assets/m1.css?v=20261111c">
-<link rel="stylesheet" href="assets/m2.css?v=20261111c">
-<link rel="stylesheet" href="assets/interactives.css?v=20261111c">
-<link rel="stylesheet" href="../assets/css/theme.css?v=20261111c">
-<link rel="stylesheet" href="../assets/css/progress.css?v=20261111c" data-ai2-progress-style="1">
+<link rel="stylesheet" href="../assets/css/lesson-layout.css?v=20261124c">
+<link rel="stylesheet" href="assets/lessons.css?v=20261124c">
+<link rel="stylesheet" href="assets/m1.css?v=20261124c">
+<link rel="stylesheet" href="assets/m2.css?v=20261124c">
+<link rel="stylesheet" href="assets/interactives.css?v=20261124c">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261124c">
+<link rel="stylesheet" href="../assets/css/progress.css?v=20261124c" data-ai2-progress-style="1">
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>/* Hide the old top bar and make room for the course outline before first paint (progress.js builds the outline). */try{var c=document.documentElement.classList;c.add('ai2-ol-pre');if(matchMedia('(min-width: 1100px)').matches&&localStorage.getItem('ai2practice_outline_v1')!=='closed')c.add('ai2-ol-pre-open');}catch(e){}</script>
   <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -74,7 +74,7 @@
   <section class="les-section" id="what">
     <h2>What radiology is</h2>
     <p><strong>Radiology</strong> is the branch of medicine that uses images of the inside of the body to find and follow disease, and sometimes to treat it. Imaging lets doctors see a broken bone, a bleed in the brain or a clot in the lungs without opening the body.</p>
-    <p>A <strong>radiologist</strong> is a physician. After medical school, radiologists in the United States train for five more years (one general year and four years of radiology residency), and many add a <strong>fellowship</strong> year in one area, such as chest, brain (neuroradiology) or breast imaging. Most of their day is spent <em>interpreting</em> images: looking at them, deciding what they show, and writing a <strong>report</strong> for the doctor who asked for the scan. Lesson 2.4 shows you how to read that report.</p>
+    <p>A <strong>radiologist</strong> is a physician. After medical school, radiologists in the United States train for five more years (one general year and four years of radiology residency), and many add a <strong>fellowship</strong> year in one area, such as chest, brain (neuroradiology) or breast imaging. Most of their day is spent <em>interpreting</em> images: looking at them, deciding what they show, and writing a <strong>report</strong> for the doctor who asked for the scan. Lesson 2.2 shows you how to read that report.</p>
     <p>Radiologists rarely meet the patient during a scan. The people the patient does meet are the technologists who run the scanners. You will meet the whole team at the end of this lesson.</p>
   </section>
 
@@ -122,7 +122,7 @@
             <p class="dt-panel-subtitle">X-rays from every angle, turned into slices by a computer</p>
           </div>
         </div>
-        <p class="dt-panel-desc">The patient lies on a table that slides through a ring. Inside the ring, an X-ray tube spins around the body, and a computer combines the measurements from every angle into thin cross-sectional <strong>slices</strong> (a step called <strong>reconstruction</strong>, Lesson 2.3), like slices of a loaf of bread. Nothing overlaps, so CT shows far more than a radiograph. A whole chest takes a few seconds.</p>
+        <p class="dt-panel-desc">The patient lies on a table that slides through a ring. Inside the ring, an X-ray tube spins around the body, and a computer combines the measurements from every angle into thin cross-sectional <strong>slices</strong> (a step called <strong>reconstruction</strong>, Lesson 2.4), like slices of a loaf of bread. Nothing overlaps, so CT shows far more than a radiograph. A whole chest takes a few seconds.</p>
         <div class="dt-image-grid">
           <div class="dt-image-slot"><b>Image needed: CT scanner</b>Photo of a CT scanner (the ring and table).</div>
           <div class="dt-image-slot"><b>Image needed: CT slice</b>One axial chest CT slice in lung window.</div>
@@ -309,16 +309,24 @@
         </tbody>
       </table>
       </div>
-      <figcaption>Figure 2. The same tissues on CT and on two MRI sequences. On CT, the numbers are CT numbers in Hounsfield units (Lesson 2.3), and denser means whiter. On MRI, brightness depends on the sequence. Gray levels are approximate.</figcaption>
+      <figcaption>Figure 2. The same tissues on CT and on two MRI sequences. On CT, the numbers are CT numbers in Hounsfield units (Lesson 2.4), and denser means whiter. On MRI, brightness depends on the sequence. Gray levels are approximate.</figcaption>
     </figure>
 
-    <p>Each modality also has its own words for bright and dark. You will see them in reports (Lesson 2.4):</p>
+    <p>Organs differ too, not just basic tissues. The pancreas is a good example: on CT it is soft-tissue gray, much like the liver, but on a T1 sequence with the fat signal switched off (<strong>fat-suppressed</strong>), the normal pancreas is one of the brightest organs in the abdomen, brighter than the liver.</p>
+    <div class="img-needed-row">
+      <div class="img-needed">
+        <span class="img-needed-tag">Image needed</span>
+        <p>Real axial images of the upper abdomen at the level of the pancreas from the same patient (or matched normal cases): CT with contrast, T1 fat-suppressed MRI and T2 MRI, with the liver and pancreas labeled. Shows the pancreas bright on T1 fat-suppressed but similar to liver on CT.</p>
+      </div>
+    </div>
+
+    <p>Each modality also has its own words for bright and dark. You will see them in reports (Lesson 2.2):</p>
     <div class="m2-table-wrap">
       <table class="m2-table">
         <thead><tr><th>Modality</th><th>What brightness shows</th><th>Brighter</th><th>Darker</th></tr></thead>
         <tbody>
           <tr><td>X-ray</td><td>How much of the X-ray beam is blocked (density)</td><td>opaque, "opacity"</td><td>lucent, "lucency"</td></tr>
-          <tr><td>CT</td><td>The same, measured as a number for each point (Lesson 2.3)</td><td>hyperdense</td><td>hypodense</td></tr>
+          <tr><td>CT</td><td>The same, measured as a number for each point (Lesson 2.4)</td><td>hyperdense</td><td>hypodense</td></tr>
           <tr><td>MRI</td><td>The radio signal from hydrogen in water and fat. It depends on the tissue <em>and</em> on the sequence: fluid is dark on a T1 sequence and bright on a T2 sequence</td><td>hyperintense (bright signal)</td><td>hypointense (dark signal)</td></tr>
           <tr><td>Ultrasound</td><td>How strongly sound echoes back from boundaries inside tissue</td><td>hyperechoic (more echoes)</td><td>hypoechoic; anechoic means no echoes at all, as in simple fluid</td></tr>
           <tr><td>Nuclear medicine</td><td>Where the tracer has collected (activity), not the anatomy</td><td>increased uptake, "hot"</td><td>decreased uptake, "cold"</td></tr>
@@ -405,7 +413,7 @@
   <section class="les-section" id="safety">
     <h2>Before a scan: is it the right test, and is it safe?</h2>
     <h3>Is the scan appropriate?</h3>
-    <p>Every scan should answer a question that matters for the patient. A scan is <strong>appropriate</strong> when it is the right test, for the right patient, at the right time. Three questions help: Will the result change what we do? Has the same scan been done recently? Could a test without radiation, or no test at all, answer the question? The American College of Radiology's <strong>ACR Appropriateness Criteria</strong> rate tests for hundreds of clinical situations on a scale of 1 to 9: 7-9 "usually appropriate," 4-6 "may be appropriate," and 1-3 "usually not appropriate." For example, imaging is rated usually not appropriate for new low back pain in an adult with no warning signs, because most such pain gets better on its own and the pictures rarely change treatment. Lesson 2.2 shows how these ratings are built into the ordering system.</p>
+    <p>Every scan should answer a question that matters for the patient. A scan is <strong>appropriate</strong> when it is the right test, for the right patient, at the right time. Three questions help: Will the result change what we do? Has the same scan been done recently? Could a test without radiation, or no test at all, answer the question? The American College of Radiology's <strong>ACR Appropriateness Criteria</strong> rate tests for hundreds of clinical situations on a scale of 1 to 9: 7-9 "usually appropriate," 4-6 "may be appropriate," and 1-3 "usually not appropriate." For example, imaging is rated usually not appropriate for new low back pain in an adult with no warning signs, because most such pain gets better on its own and the pictures rarely change treatment. Lesson 2.3 shows how these ratings are built into the ordering system.</p>
     <h3>Radiation</h3>
     <p>X-ray, CT, fluoroscopy and nuclear medicine use <strong>ionizing radiation</strong>: energy strong enough to damage DNA. At the doses used in imaging, the risk to one person is very small, but it is not zero, and it adds up over many scans. Ultrasound and MRI use no ionizing radiation.</p>
     <p>Dose is measured in <strong>millisieverts (mSv)</strong>. A helpful way to picture it is to compare it with the natural background radiation everyone receives from the ground, the air and space, about 3 mSv a year in the United States.</p>
@@ -464,7 +472,7 @@
 
   <section class="les-section" id="which-scan">
     <h2>Which scan would you order?</h2>
-    <p>Choosing the right test means matching the question to the tool's strengths, while keeping radiation, cost and time in mind. Lesson 2.2 shows the guidelines doctors use. For now, use what you just learned.</p>
+    <p>Choosing the right test means matching the question to the tool's strengths, while keeping radiation, cost and time in mind. Lesson 2.3 shows the guidelines doctors use. For now, use what you just learned.</p>
 
     <div class="mi-box">
       <div class="mi-box-title">Interactive: which scan?</div>
@@ -566,6 +574,7 @@
       <li><a href="https://www.radiologyinfo.org/en/info/bodyct" target="_blank" rel="noopener">CT of the body</a>, <a href="https://www.radiologyinfo.org/en/info/bodymr" target="_blank" rel="noopener">MRI of the body</a>, <a href="https://www.radiologyinfo.org/en/info/genus" target="_blank" rel="noopener">general ultrasound</a>, <a href="https://www.radiologyinfo.org/en/info/gennuclear" target="_blank" rel="noopener">nuclear medicine</a> <small>(RadiologyInfo.org patient pages, written in plain language)</small></li>
       <li><a href="https://www.radiologyinfo.org/en/info/safety-xray" target="_blank" rel="noopener">Radiation dose in X-ray and CT exams</a> <small>(RadiologyInfo.org, with a dose table for many exams)</small></li>
       <li><a href="https://www.radiologyinfo.org/en/info/safety-contrast" target="_blank" rel="noopener">Contrast materials</a> <small>(RadiologyInfo.org)</small></li>
+      <li><a href="https://www.rsna.org/artificial-intelligence/training-and-education" target="_blank" rel="noopener">RSNA AI training and education</a> <small>(RSNA; AI courses for imaging professionals)</small></li>
     </ul>
     <p>Next lesson: Mr. Diaz's CT is done. What exactly did the scanner produce, and what does a computer (or an AI) actually receive?</p>
   </section>
@@ -574,15 +583,15 @@
 
 <div class="les-nav">
   <a href="m1-5.html" class="btn btn-outline" id="les-prev">&larr; Limits &amp; Failures</a>
-  <a href="m2-2.html" class="btn btn-accent" id="les-next">Next: The Journey of a Scan &rarr;</a>
+  <a href="m2-2.html" class="btn btn-accent" id="les-next">Next: The Radiology Report &rarr;</a>
 </div>
 
-<script src="../assets/js/progress.js?v=20261111c" data-ai2-progress-loader="1"></script>
-<script src="../assets/js/shared.js?v=20261111c"></script>
-<script src="assets/lessons.js?v=20261111c"></script>
-<script src="assets/knowledge-check.js?v=20261111c"></script>
-<script src="assets/interactives.js?v=20261111c"></script>
-<script src="assets/m1-interactives.js?v=20261111c"></script>
-<script src="assets/m2-interactives.js?v=20261111c"></script>
+<script src="../assets/js/progress.js?v=20261124c" data-ai2-progress-loader="1"></script>
+<script src="../assets/js/shared.js?v=20261124c"></script>
+<script src="assets/lessons.js?v=20261124c"></script>
+<script src="assets/knowledge-check.js?v=20261124c"></script>
+<script src="assets/interactives.js?v=20261124c"></script>
+<script src="assets/m1-interactives.js?v=20261124c"></script>
+<script src="assets/m2-interactives.js?v=20261124c"></script>
 </body>
 </html>

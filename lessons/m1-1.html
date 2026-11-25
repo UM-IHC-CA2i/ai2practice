@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
-<link rel="stylesheet" href="../assets/css/lesson-layout.css?v=20261111c">
-<link rel="stylesheet" href="assets/lessons.css?v=20261111c">
-<link rel="stylesheet" href="assets/m1.css?v=20261111c">
-<link rel="stylesheet" href="../assets/css/theme.css?v=20261111c">
-<link rel="stylesheet" href="../assets/css/progress.css?v=20261111c" data-ai2-progress-style="1">
+<link rel="stylesheet" href="../assets/css/lesson-layout.css?v=20261124c">
+<link rel="stylesheet" href="assets/lessons.css?v=20261124c">
+<link rel="stylesheet" href="assets/m1.css?v=20261124c">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261124c">
+<link rel="stylesheet" href="../assets/css/progress.css?v=20261124c" data-ai2-progress-style="1">
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>/* Hide the old top bar and make room for the course outline before first paint (progress.js builds the outline). */try{var c=document.documentElement.classList;c.add('ai2-ol-pre');if(matchMedia('(min-width: 1100px)').matches&&localStorage.getItem('ai2practice_outline_v1')!=='closed')c.add('ai2-ol-pre-open');}catch(e){}</script>
@@ -58,7 +58,7 @@
     <ul>
       <li>Define AI in one sentence.</li>
       <li>Tell a rule a person wrote apart from a model that learned from examples.</li>
-      <li>Place AI, machine learning, deep learning and generative AI in one picture.</li>
+      <li>Place AI, machine learning, deep learning, natural language processing and generative AI in one picture.</li>
       <li>Describe what an AI model gets right and wrong, from your own experiments.</li>
     </ul>
   </section>
@@ -67,16 +67,16 @@
     <h2>You already use AI every day</h2>
     <p>A simple working definition: <strong>artificial intelligence (AI) is a computer system that does a task we would normally say needs human intelligence</strong>, such as recognizing a face, understanding speech or guessing what you meant to type. By that definition you probably used a dozen AI tools before breakfast. For each one, the useful question is not "is it smart?" but "did a person write the rules, or did it learn from examples?"</p>
     <table class="m1-tools m1-wide">
-      <thead><tr><th>Tool</th><th>What it does</th><th>Where its behavior came from</th><th>Type</th></tr></thead>
+      <thead><tr><th>Tool</th><th>Task</th><th>What it does</th><th>Where its behavior came from</th><th>Type</th></tr></thead>
       <tbody>
-        <tr><td>Google Photos search</td><td>Finds every "dog" in your camera roll</td><td>Millions of photos people had labeled</td><td><span class="m1-tag l">Learned</span></td></tr>
-        <tr><td>Siri or Alexa</td><td>Turns your voice into words</td><td>Thousands of hours of recorded speech</td><td><span class="m1-tag l">Learned</span></td></tr>
-        <tr><td>Face unlock</td><td>Opens your phone for you and nobody else</td><td>Huge numbers of face images</td><td><span class="m1-tag l">Learned</span></td></tr>
-        <tr><td>Autocorrect</td><td>Guesses the word you meant</td><td>Billions of typed sentences</td><td><span class="m1-tag l">Learned</span></td></tr>
-        <tr><td>Netflix or Spotify</td><td>"Because you watched..."</td><td>What millions of other people chose</td><td><span class="m1-tag l">Learned</span></td></tr>
-        <tr><td>Weather app</td><td>Chance of rain tomorrow</td><td>Physics equations plus decades of past weather</td><td><span class="m1-tag b">Both</span></td></tr>
-        <tr><td>Classic spell check</td><td>Underlines words that are not in its list</td><td>A dictionary a person wrote</td><td><span class="m1-tag r">Rule</span></td></tr>
-        <tr><td>Calculator</td><td>2 + 2</td><td>Arithmetic written in by a programmer</td><td><span class="m1-tag r">Rule</span></td></tr>
+        <tr><td>Google Photos search</td><td>Image classification</td><td>Finds every "dog" in your camera roll</td><td>Millions of photos people had labeled</td><td><span class="m1-tag l">Learned</span></td></tr>
+        <tr><td>Siri or Alexa</td><td>Speech recognition</td><td>Turns your voice into words</td><td>Thousands of hours of recorded speech</td><td><span class="m1-tag l">Learned</span></td></tr>
+        <tr><td>Face unlock</td><td>Face matching</td><td>Opens your phone for you and nobody else</td><td>Huge numbers of face images</td><td><span class="m1-tag l">Learned</span></td></tr>
+        <tr><td>Autocorrect</td><td>Next-word prediction</td><td>Guesses the word you meant</td><td>Billions of typed sentences</td><td><span class="m1-tag l">Learned</span></td></tr>
+        <tr><td>Netflix or Spotify</td><td>Recommendation</td><td>"Because you watched..."</td><td>What millions of other people chose</td><td><span class="m1-tag l">Learned</span></td></tr>
+        <tr><td>Weather app</td><td>Forecasting</td><td>Chance of rain tomorrow</td><td>Physics equations plus decades of past weather</td><td><span class="m1-tag b">Both</span></td></tr>
+        <tr><td>Classic spell check</td><td>Word lookup</td><td>Underlines words that are not in its list</td><td>A dictionary a person wrote</td><td><span class="m1-tag r">Rule</span></td></tr>
+        <tr><td>Calculator</td><td>Arithmetic</td><td>2 + 2</td><td>Arithmetic written in by a programmer</td><td><span class="m1-tag r">Rule</span></td></tr>
       </tbody>
     </table>
   </section>
@@ -136,6 +136,7 @@
           </div>
         </div>
         <div class="m1-lab-info">
+          <p class="m1-lab-task">Task: <span id="lab-task"></span></p>
           <h3 id="lab-title"></h3>
           <p id="lab-text"></p>
           <p class="m1-lab-status" id="lab-status" aria-live="polite"></p>
@@ -148,19 +149,44 @@
 
   <section class="les-section" id="family-tree">
     <h2>How the terms fit together</h2>
-    <p>You will hear AI, machine learning, deep learning and generative AI used as if they mean the same thing. They don't: each one sits inside the one before it. Tap a ring to see what it means and where the tools you just tried belong.</p>
+    <p>You will hear AI, machine learning, deep learning, natural language processing and generative AI used as if they mean the same thing. They don't. Some sit inside others, and some overlap. Tap any part of the picture to see what it means, with everyday examples.</p>
     <div class="m1-rings m1-wide">
-      <button type="button" class="m1-ring m1-r1" data-k="ai"><span>Artificial intelligence</span>
-        <span class="m1-ring m1-r2" data-k="ml"><span>Machine learning</span>
-          <span class="m1-ring m1-r3" data-k="dl"><span>Deep learning</span>
-            <span class="m1-ring m1-r4" data-k="gen">Generative AI</span></span></span></button>
+      <svg class="m1-venn" viewBox="0 0 760 420" role="group" aria-label="How the terms in AI fit together. Tap a region.">
+        <ellipse class="vr v-ai" data-k="ai" tabindex="0" role="button" aria-label="Artificial intelligence" cx="380" cy="210" rx="370" ry="200"/>
+        <ellipse class="vr v-ml" data-k="ml" tabindex="0" role="button" aria-label="Machine learning" cx="320" cy="225" rx="270" ry="160"/>
+        <circle class="vr v-sub" data-k="unsup" tabindex="0" role="button" aria-label="Unsupervised learning" cx="140" cy="190" r="64"/>
+        <circle class="vr v-sub" data-k="sup" tabindex="0" role="button" aria-label="Supervised learning" cx="220" cy="190" r="64"/>
+        <path class="vr v-semi" data-k="semi" tabindex="0" role="button" aria-label="Semi-supervised learning" d="M180 140 A64 64 0 0 1 180 240 A64 64 0 0 1 180 140 Z"/>
+        <circle class="vr v-sub" data-k="rl" tabindex="0" role="button" aria-label="Reinforcement learning" cx="380" cy="190" r="64"/>
+        <ellipse class="vr v-dl" data-k="dl" tabindex="0" role="button" aria-label="Deep learning" cx="300" cy="292" rx="215" ry="55"/>
+        <ellipse class="vr v-nlp" data-k="nlp" tabindex="0" role="button" aria-label="Natural language processing" cx="590" cy="230" rx="120" ry="110"/>
+        <rect class="vr v-llm" data-k="llm" tabindex="0" role="button" aria-label="Large language models" x="605" y="236" width="70" height="30" rx="15"/>
+        <g class="v-txt" aria-hidden="true">
+          <text x="380" y="42" class="v-big">Artificial intelligence (AI)</text>
+          <text x="300" y="100" class="v-big">Machine learning (ML)</text>
+          <text x="112" y="194" class="v-sm">Unsupervised</text>
+          <text x="180" y="186" class="v-sm">Semi-</text><text x="180" y="199" class="v-sm">supervised</text>
+          <text x="248" y="194" class="v-sm">Supervised</text>
+          <text x="380" y="186">Reinforcement</text><text x="380" y="202">learning</text>
+          <text x="300" y="288" class="v-big">Deep learning (DL)</text>
+          <text x="300" y="310" class="v-sm">CNNs, transformers, GANs, RNNs, autoencoders</text>
+          <text x="640" y="196" class="v-big">Natural language</text><text x="640" y="215" class="v-big">processing (NLP)</text>
+          <text x="640" y="256" class="v-llm-t">LLMs</text>
+        </g>
+      </svg>
       <div class="m1-ring-info" aria-live="polite">
-        <div data-k="ai"><h3>Artificial intelligence</h3><p>Any computer system doing a task that normally needs human intelligence, including rules a person wrote.</p><p><strong>Everyday examples:</strong> a chess computer from the 1990s, a classic spell checker</p></div>
-        <div data-k="ml"><h3>Machine learning</h3><p>AI that learns patterns from examples instead of following rules a person wrote.</p><p><strong>Everyday examples:</strong> spam filters, Netflix recommendations</p></div>
-        <div data-k="dl"><h3>Deep learning</h3><p>Machine learning that uses neural networks with many layers. Most modern image and speech AI, including every model in the lab above. Lesson 1.3 explains the layers.</p><p><strong>Everyday examples:</strong> face unlock, Siri, Google Photos</p></div>
-        <div data-k="gen"><h3>Generative AI</h3><p>Deep learning that creates new content: text, images or audio. Large language models (LLMs) are generative AI.</p><p><strong>Everyday examples:</strong> ChatGPT, image generators</p></div>
+        <div data-k="ai"><h3>Artificial intelligence (AI)</h3><p>Any computer system doing a task that normally needs human intelligence, including rules a person wrote. Everything in the picture is AI.</p><p><strong>Everyday examples:</strong> a chess computer from the 1990s, a classic spell checker</p></div>
+        <div data-k="ml"><h3>Machine learning (ML)</h3><p>AI that learns patterns from examples instead of following rules a person wrote. The four smaller circles are the main ways it can learn.</p><p><strong>Everyday examples:</strong> spam filters, Netflix recommendations</p></div>
+        <div data-k="sup"><h3>Supervised learning</h3><p>The model learns from examples that come with the right answer attached, called a <strong>label</strong> ("spam" or "not spam," "dog" or "cat"). Most tools in the table above learned this way, and so do most radiology AI tools. Lesson 1.2 is about labels.</p><p><strong>Everyday examples:</strong> a spam filter trained on emails people marked as spam, Google Photos search</p></div>
+        <div data-k="unsup"><h3>Unsupervised learning</h3><p>The model gets examples with no labels and finds groups or patterns on its own. Nobody tells it what the groups mean.</p><p><strong>Everyday examples:</strong> a shopping site grouping customers with similar habits, a news app clustering stories about the same event</p></div>
+        <div data-k="semi"><h3>Semi-supervised learning</h3><p>A mix of the two: a few labeled examples plus many unlabeled ones. Useful when labels are expensive, as in medicine, where a doctor has to label each image by hand.</p><p><strong>Everyday examples:</strong> a photo app that asks you to name a few faces, then finds the same people in the rest of your photos</p></div>
+        <div data-k="rl"><h3>Reinforcement learning</h3><p>The model learns by trial and error. It tries an action, gets a reward or a penalty, and slowly learns what earns the most reward.</p><p><strong>Everyday examples:</strong> game-playing AI such as AlphaGo, and the final training step that teaches chatbots which answers people prefer</p></div>
+        <div data-k="dl"><h3>Deep learning (DL)</h3><p>Machine learning that uses <strong>neural networks</strong> with many layers (Lesson 1.3 explains the layers). It overlaps all four learning styles, because a deep network can be trained in any of those ways. Every model in the lab above is deep learning. Common designs: <strong>CNNs</strong> (convolutional neural networks) for images; <strong>transformers</strong> for text and, more and more, images; <strong>RNNs</strong> (recurrent neural networks) for sequences such as speech; <strong>GANs</strong> (generative adversarial networks) and <strong>autoencoders</strong>, which learn to create or rebuild images.</p><p><strong>Generative AI</strong> is deep learning that creates new content, such as text, images or audio. GANs, autoencoders and transformers are its main tools.</p><p><strong>Everyday examples:</strong> face unlock, Siri, AI image generators</p></div>
+        <div data-k="nlp"><h3>Natural language processing (NLP)</h3><p>Computers working with human language, written or spoken. It overlaps machine learning and deep learning, but part of it sits outside machine learning, because older language tools used rules a person wrote, such as word lists and grammar rules. In radiology, NLP can pull findings out of written reports (Lesson 2.2).</p><p><strong>Everyday examples:</strong> classic spell check (rules), autocorrect and translation apps (learned)</p></div>
+        <div data-k="llm"><h3>Large language models (LLMs)</h3><p>Very large transformer networks trained on huge amounts of text to predict the next word. Predicting one word after another lets them write whole answers, so they are generative AI. They are also deep learning and machine learning, even though the picture draws them in the language circle.</p><p><strong>Everyday examples:</strong> ChatGPT, Gemini, Claude</p></div>
       </div>
     </div>
+    <p class="m1-venn-cite">Figure adapted from <a href="https://link.springer.com/chapter/10.1007/978-3-031-76624-4_11" target="_blank" rel="noopener">a chapter in Springer Nature (2025)</a>.</p>
     <p>So every deep learning model is machine learning, and every machine learning model is AI, but not the other way around. A thermostat rule counts as AI under the broad definition, but it never learned anything.</p>
   </section>
 
@@ -192,12 +218,12 @@
     </div>
 
     <div class="kc" data-answer="3">
-      <p class="kc-q">ChatGPT is generative AI. Which of these is also true about it?</p>
+      <p class="kc-q">ChatGPT is a large language model (LLM). Which of these is also true about it?</p>
       <button class="quiz-option">It follows rules that programmers wrote for every answer</button>
       <button class="quiz-option">It is AI, but not machine learning</button>
       <button class="quiz-option">It is a different field from the image models in the lab above</button>
-      <button class="quiz-option">It is also deep learning, machine learning and AI</button>
-      <div class="quiz-explanation"><p>The terms nest: generative AI sits inside deep learning, which sits inside machine learning, which sits inside AI. So ChatGPT is all four. The image models in the lab are deep learning too; they just predict labels and points instead of creating new text.</p></div>
+      <button class="quiz-option">It is also deep learning, machine learning, natural language processing and AI</button>
+      <div class="quiz-explanation"><p>An LLM is a transformer, a kind of deep learning, which sits inside machine learning, which sits inside AI. It works with language, so it is natural language processing too, and because it writes new text it is generative AI. The image models in the lab are deep learning too; they just predict labels and points instead of creating new text.</p></div>
     </div>
   </section>
 
@@ -206,7 +232,7 @@
     <ul>
       <li>AI is a computer system doing a task that normally needs human intelligence.</li>
       <li>A rule is written by a person; a machine learning model learns its own pattern from labeled examples.</li>
-      <li>AI contains machine learning, which contains deep learning, which contains generative AI.</li>
+      <li>AI contains machine learning, which contains deep learning. Natural language processing overlaps both, and generative AI, including LLMs, is built with deep learning.</li>
       <li>Models are narrow, they do not understand, and they can be confidently wrong.</li>
     </ul>
   </section>
@@ -220,6 +246,7 @@
       <a href="https://www.youtube.com/watch?v=dx_Ruw8vufI" target="_blank" rel="noopener"><img src="images/m1/lab/go-simply.jpg" alt="" loading="lazy" decoding="async"><div><b>AI Simply Explained</b><small>A friendly overview of what AI is and is not.</small><span class="m1-kind">Video &middot; 12 min</span></div></a>
       <a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" rel="noopener"><img src="images/m1/lab/go-3b1b.jpg" alt="" loading="lazy" decoding="async"><div><b>But what is a neural network?</b><small>An animated explanation of how deep learning works.</small><span class="m1-kind">Video &middot; 3Blue1Brown &middot; 19 min</span></div></a>
     </div>
+    <p>From the radiology societies: <a href="https://www.rsna.org/ai-certificate" target="_blank" rel="noopener">RSNA Imaging AI Certificate</a> <small>(RSNA; online courses on imaging AI, from foundations up)</small>.</p>
     <p>Next lesson: how does a model actually learn?</p>
     <p class="m1-credits">Lab photos from Wikimedia Commons: Yellow Labrador (CC BY-SA 3.0), Banana (Wikimedia Commons), Normal PA chest radiograph (CC0), Woman at her office table (CC BY 2.0), Woman holding dog in living room (CC BY 4.0), Stockholm man with headphones (CC0), Disabled BIPOC taking a selfie (CC BY 4.0), Man smiling by water (CC BY 4.0), Choosing and spreading each finger (CC BY-SA 4.0), A Peace sign photo (CC BY 4.0). Vision models: Google MediaPipe, run locally in your browser.</p>
   </section>
@@ -231,11 +258,11 @@
   <a href="m1-2.html" class="btn btn-accent" id="les-next">Next: Data &amp; Labels &rarr;</a>
 </div>
 
-<script src="../assets/js/progress.js?v=20261111c" data-ai2-progress-loader="1"></script>
-<script src="../assets/js/shared.js?v=20261111c"></script>
-<script src="assets/lessons.js?v=20261111c"></script>
-<script src="assets/knowledge-check.js?v=20261111c"></script>
-<script src="assets/m1-interactives.js?v=20261111c"></script>
-<script type="module" src="assets/vision-lab.js?v=20261111c"></script>
+<script src="../assets/js/progress.js?v=20261124c" data-ai2-progress-loader="1"></script>
+<script src="../assets/js/shared.js?v=20261124c"></script>
+<script src="assets/lessons.js?v=20261124c"></script>
+<script src="assets/knowledge-check.js?v=20261124c"></script>
+<script src="assets/m1-interactives.js?v=20261124c"></script>
+<script type="module" src="assets/vision-lab.js?v=20261124c"></script>
 </body>
 </html>

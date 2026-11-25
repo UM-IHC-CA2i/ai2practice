@@ -30,9 +30,9 @@
     { key:'m1-4', module:'m1', title:'Measuring Performance', published:true },
     { key:'m1-5', module:'m1', title:'Limits & Failures', published:true },
     { key:'m2-1', module:'m2', title:'What Radiology Is', published:true },
-    { key:'m2-2', module:'m2', title:'The Journey of a Scan', published:true },
-    { key:'m2-3', module:'m2', title:'Images as Data', published:true },
-    { key:'m2-4', module:'m2', title:'Reading a Radiology Report', published:true },
+    { key:'m2-2', module:'m2', title:'The Radiology Report', published:true },
+    { key:'m2-3', module:'m2', title:'The Journey of a Scan', published:true },
+    { key:'m2-4', module:'m2', title:'Images as Data', published:true },
     { key:'m3-1', module:'m3', title:'AI in Radiology & Medicine', published:true },
     { key:'m3-2', module:'m3', title:'Does It Work, and Is It Worth It?', published:true },
     { key:'m3-3', module:'m3', title:'Thinking With AI', published:true },
@@ -58,6 +58,22 @@
   function lessonByKey(k){ return LESSONS.filter(function(l){ return l.key===k; })[0] || null; }
   function moduleById(id){ return MODULES.filter(function(m){ return m.id===id; })[0] || null; }
   function migrateKey(k){ return LEGACY[k] || k; }
+  // Module 2 was reordered on 2026-11-24 (the report lesson moved from 2.4 to 2.2).
+  // Progress saved before then (no m2order:2 mark) uses the old numbers.
+  var M2_ORDER = 2, M2_ORDER_KEY = 'ai2practice_m2order';
+  var M2_REMAP = { 'm2-2':'m2-3', 'm2-3':'m2-4', 'm2-4':'m2-2' };
+  function remapM2(list){ return list.map(function(k){ return M2_REMAP[k] || k; }); }
+  function migrateM2Local(){
+    try {
+      if (Number(localStorage.getItem(M2_ORDER_KEY))===M2_ORDER) return;
+      var raw=JSON.parse(localStorage.getItem(COMPLETED_KEY)||'[]');
+      if (Array.isArray(raw)) localStorage.setItem(COMPLETED_KEY, JSON.stringify(remapM2(raw)));
+      var res=JSON.parse(localStorage.getItem(RESUME_KEY)||'null');
+      if (res && M2_REMAP[res.key]) { res.key=M2_REMAP[res.key]; res.path='lessons/'+res.key+'.html'; localStorage.setItem(RESUME_KEY, JSON.stringify(res)); }
+      localStorage.setItem(M2_ORDER_KEY, String(M2_ORDER));
+    } catch(e) {}
+  }
+  migrateM2Local();
 
   // Every depth currently shares one assessment, so a completion recorded
   // under any depth counts. Set to false once each depth has its own material.
@@ -208,7 +224,6 @@
   }
   function eligible(p){
     var R=requirements(), done=completed();
-    if (!p) return false;
     if (!R.lessons.every(function(k){ return done.indexOf(k)!==-1; })) return false;
     if (R.assessment && !assessmentRecord(p).passed) return false;
     return true;
@@ -225,12 +240,12 @@
 
   /* ---------- Pathway model ---------- */
 
-  // Steps: learning depth first, then the modules (only those with required lessons),
+  // Steps: learning depth first (optional, never blocks anything), then the modules (only those with required lessons),
   // then the assessment. Once every step is done, the course is complete.
   function steps(){
     var done=completed(), p=selectedPathway(), R=requirements(), plan=R.plan;
     var out=[{ id:'depth', label:'Depth', name:'Learning depth', keys:[], doneCount:p?1:0, done:!!p, depth:true,
-      href:null, note:p ? PATHWAYS[p].label+(plan && plan.depth===p ? ' · set by your plan' : '') : 'Choose Beginner, Intermediate, or Advanced' }];
+      href:null, note:p ? PATHWAYS[p].label+(plan && plan.depth===p ? ' · set by your plan' : '') : 'Optional · Beginner, Intermediate, or Advanced' }];
     MODULES.forEach(function(m){
       var keys=R.lessons.filter(function(k){ return lessonByKey(k).module===m.id; });
       if (!keys.length) return;
@@ -261,7 +276,7 @@
   function activeIndex(S){
     var id=pageStepId(), i;
     if (id) for (i=0;i<S.length;i++) if (S[i].id===id) return i;
-    for (i=0;i<S.length;i++) if (!S[i].done) return i;
+    for (i=0;i<S.length;i++) if (!S[i].done && !S[i].depth) return i;
     return S.length-1;
   }
   // The lesson rail shows only the module sequence (or the Research Lab sequence on research pages).
@@ -280,8 +295,7 @@
     return -1;
   }
   function nextStep(){
-    var S=steps(), p=selectedPathway();
-    if (!p) return { choose:true, title:'Choose your learning depth', label:'Choose depth', eyebrow:'Start here', note:'Pick Beginner, Intermediate, or Advanced. All three share the same content for now; deeper versions are planned.' };
+    var S=steps();
     for (var i=1;i<S.length;i++){
       var s=S[i];
       if (s.done) continue;
@@ -365,7 +379,7 @@
   function cleanSnapshot(obj){
     obj=obj || {};
     var out={completed:[],assessments:{},pathway:null,labs:cleanLabs(obj.labs)};
-    if(Array.isArray(obj.completed)) out.completed=migrateList(obj.completed);
+    if(Array.isArray(obj.completed)) out.completed=migrateList(Number(obj.m2order)===M2_ORDER ? obj.completed : remapM2(obj.completed));
     if(PATHWAYS[obj.pathway]) out.pathway=obj.pathway;
     PATHWAY_ORDER.forEach(function(k){
       if(obj.assessments&&obj.assessments[k]){
@@ -393,14 +407,14 @@
     store(LABS_KEY, cleanLabs(st));
     render(); notify();
   }
-  function snapshot(){ return { completed:completed(), assessments:assessments(), pathway:selectedPathway(), labs:cleanLabs(labState()) }; }
+  function snapshot(){ return { m2order:M2_ORDER, completed:completed(), assessments:assessments(), pathway:selectedPathway(), labs:cleanLabs(labState()) }; }
 
   /* ---------- Shell ----------
      Lesson and Research Lab pages get a collapsible course outline on the left.
      Every page gets the account menu in the header. The progress dialog
      (depth, steps, account) opens from either. */
 
-  var shell, lastFocus, savedTimer, olOpen={}, stepOpen={};
+  var shell, lastFocus, savedTimer, olOpen=(function(){ try{ return JSON.parse(sessionStorage.getItem('ai2practice_olopen'))||{}; }catch(e){ return {}; } })(), stepOpen={}, olSeen={};
   var OUTLINE_KEY = 'ai2practice_outline_v1';
   var CHEVRON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var OUTLINE_ICON = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -520,7 +534,7 @@
     document.getElementById('ai2OutlineClose').addEventListener('click',function(){ setOutline(false,true); tab.focus({preventScroll:true}); });
     tab.addEventListener('click',function(){ setOutline(true,true); });
     scrim.addEventListener('click',function(){ setOutline(false,false); });
-    aside.addEventListener('toggle',function(e){ var d=e.target; if(d.dataset && d.dataset.group) olOpen[d.dataset.group]=d.open; },true);
+    aside.addEventListener('toggle',function(e){ var d=e.target; if(d.dataset && d.dataset.group) olOpen[d.dataset.group]=d.open; try{ sessionStorage.setItem('ai2practice_olopen',JSON.stringify(olOpen)); }catch(_){} },true);
     aside.addEventListener('click',function(e){ if(!wideScreen() && e.target.closest('a[href^="#"]')) setOutline(false,false); });
     var lastWide=wideScreen();
     window.addEventListener('resize',function(){ var w=wideScreen(); if(w!==lastWide){ lastWide=w; setOutline(w && outlinePref()!=='closed', false); } });
@@ -549,7 +563,8 @@
     return '<li class="'+cls+'">'+inner+'</li>';
   }
   function olGroup(id, title, count, items, here){
-    var open = id in olOpen ? olOpen[id] : here;
+    if(here && !olSeen[id]){ olSeen[id]=1; olOpen[id]=true; }
+    var open = !!olOpen[id];
     return '<details class="ai2-ol-group'+(here?' here':'')+'" data-group="'+id+'"'+(open?' open':'')+'>'+
       '<summary><span>'+esc(title)+'</span>'+(count ? '<small>'+count+'</small>' : '')+'</summary>'+
       '<ol class="ai2-ol-list">'+items.join('')+'</ol></details>';
@@ -559,7 +574,7 @@
     var key=lessonKeyForPage(), done=completed(), research=isResearchPage(), t=tally(), html='';
     var here=lessonByKey(key);
     html+='<div class="ai2-ol-sum">'+ring(t.pct)+'<span><strong>'+t.n+' of '+t.total+'</strong> '+t.label+' complete</span></div>';
-    var sbody=steps(), pr=selectedPathway();
+    var sbody=steps();
     MODULES.forEach(function(m){
       var ls=LESSONS.filter(function(l){ return l.module===m.id; });
       var req=ls.filter(function(l){ return l.published && !l.optional; });
@@ -573,7 +588,6 @@
     var practice=sbody.filter(function(s){ return s.id==='assess'; }).map(function(s){
       return olItem({ title:s.name, href:s.href, done:s.done });
     });
-    if (!pr) practice.unshift('<li class="ai2-ol-note">Choose a learning depth in <a href="#progress" data-open-progress="true">progress</a> to unlock this.</li>');
     html+=olGroup('practice','Assessment','',practice,false);
     var rn=RESEARCH_KEYS.filter(function(k){ return done.indexOf(k)!==-1; }).length;
     var labs=RESEARCH.map(function(r,i){
@@ -1028,7 +1042,7 @@
       var t=card.querySelector('[data-ai2-next-title]'), e=card.querySelector('[data-ai2-next-eyebrow]'), no=card.querySelector('[data-ai2-next-note]'), a=card.querySelector('[data-ai2-next-link]');
       if (e) e.textContent=n.eyebrow;
       if (t) t.textContent=n.title;
-      if (no) no.textContent=n.note || (p ? PATHWAYS[p].description : 'Finish the core lessons and pick a learning depth to unlock the assessment.');
+      if (no) no.textContent=n.note || (p ? PATHWAYS[p].description : 'Finish the core lessons, then take the assessment.');
       if (a) {
         a.innerHTML=esc(n.choose ? 'See all steps' : n.label)+' &rarr;';
         if (n.choose) { a.href='#progress'; a.setAttribute('data-open-progress','true'); }
