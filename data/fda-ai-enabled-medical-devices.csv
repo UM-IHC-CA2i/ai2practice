@@ -1,4 +1,99 @@
 Date of Final Decision,Submission Number,Device,Company,Panel (Lead),Primary Product Code
+09/30/2026,K254302,ECG Analysis Software (AiTiALVSD),"Medical AI Co., Ltd.",Cardiovascular,QYE
+09/30/2026,K262257,Spine Planning (3.0); Spine & Trauma Navigation; Alignment System Spine,Brainlab SE,Neurology,OLO
+09/29/2026,K262015,Elucid FFR-IQ (B.1),"Elucid Bioimaging, Inc.",Cardiovascular,PJA
+09/29/2026,K261225,CAS-One IR,Cascination AG,Radiology,JAK
+09/25/2026,K262196,Invisalign System,"Align Technology, Inc.",Dental,PNN
+09/25/2026,K260140,Aevice Wheeze Detection Module,"Aevice Health Pte. , Ltd.",Anesthesiology,PHZ
+09/25/2026,K254297,Tempus ECG-MR,"Tempus AI, Inc.",Cardiovascular,SBQ
+09/25/2026,K254255,S-Patch CardioAI,Wellysis Corp.,Cardiovascular,DPS
+09/25/2026,K254230,CapsoView (CVV); CapsoCloud (CLD),"CapsoVision, Inc.",Gastroenterology-Urology,QZF
+09/25/2026,K260023,TumorSight Risk,"SimBioSys, Inc.",Pathology,SHW
+09/25/2026,K260055,syngo.CT Brain Quantification,"Siemens Medical Solutions USA, Inc.",Radiology,QIH
+09/25/2026,K262548,EPIQ Inspira Series Diagnostic Ultrasound System; Affiniti Series Diagnostic Ultrasound System,"Philips Ultrasound, LLC",Radiology,IYN
+09/23/2026,K260597,VIRTUE QA,ProNova Solutions,Radiology,LHN
+09/22/2026,K262390,BoneXpert,Visiana,Radiology,QIH
+09/21/2026,K261725,OtoCompanion (Version 1.0),"Ironsides Medical, Inc.",Ear Nose & Throat,SHL
+09/21/2026,K261368,Rapid Platform (R6.7),"Ischemaview, Inc.",Radiology,QIH
+09/18/2026,K260008,Deterioration Index Version 2,Epic Systems Corporation,Cardiovascular,QNL
+09/18/2026,K261229,SCENARIA View Phase 6.0,Fujifilm Corporation,Radiology,JAK
+09/17/2026,K261729,EnSite X EP System,Abbott Medical,Cardiovascular,DQK
+09/16/2026,K260906,a2z-Abdo-Triage,"A2z Radiology Ai, Inc.",Radiology,QAS
+09/16/2026,K261623,EchoPAC Software Only / EchoPAC Plug-in (v211),GE Medical Systems Ultrasound and Primary Care Diagnostics,Radiology,QIH
+09/16/2026,K261283,APERTO Lucent MRI System,Fujifilm Corporation,Radiology,LNH
+09/15/2026,K261677,Artificial Intelligence Renal Assessment (AIRA) Version 1,"Aramis Global AI Consultancies, LLC",Radiology,QIH
+09/15/2026,K261861,SPINEsim v1.0,Mdsim S.A.,Radiology,LLZ
+09/14/2026,K261517,qCT Lung (v1.0),"Qure.Ai Technologies Pvt. , Ltd.",Radiology,QDQ
+09/12/2026,K260133,CADDIE,Odin Medical Limited,Gastroenterology-Urology,QNP
+09/10/2026,K260879,4DM,"INVIA, LLC",Radiology,QIH
+09/10/2026,K261795,Quicktome Software Suite,"Omniscient Neurotechnology Pty, Ltd.",Radiology,QIH
+09/09/2026,K252486,ChestView US (1.1),Gleamer,Radiology,MYN
+09/09/2026,K251417,ReVISION 2,"Argus Cognitive, Inc.",Radiology,QIH
+09/04/2026,K253836,FCT iStream Phase 2,Fujifilm Corporation,Radiology,JAK
+09/04/2026,K260525,NextMR Spine,"MRI2CT, Inc.",Radiology,QIH
+09/02/2026,K261313,Vivid Explorer/Vivid Advanced/Vivid Focus,GE Medical Systems Ultrasound and Primary Care Diagnostics,Radiology,IYN
+09/01/2026,K260758,MAGNETOM Free.Max; MAGNETOM Free.Star,"Siemens Shenzhen Magnetic Resonance , Ltd.",Radiology,LNH
+08/31/2026,K260488,MULTIX Impact; MULTIX Impact C,"Siemens Medical Solutions USA, Inc.",Radiology,KPR
+08/28/2026,K261378,Rayvolve AZchest,AZmed,Radiology,QBS
+08/26/2026,K260811,Heartvue.Proton,"Heartvue.ai, Inc.",Radiology,QIH
+08/25/2026,K261595,Ceevra Reveal 4,"Ceevra, Inc.",Radiology,QIH
+08/21/2026,K253699,Tempus ECG-PH,"Tempus AI, Inc.",Cardiovascular,SAT
+08/21/2026,K253726,uAngio AVIVA CX,"Shanghai United Imaging Healthcare Co., Ltd.",Radiology,OWB
+08/21/2026,K262127,DS Core CBCT Anatomy,Dentsply Sirona,Radiology,QIH
+08/21/2026,K260584,BoneMRI,Mriguidance B.V.,Radiology,QIH
+08/19/2026,K262622,Swoop® Portable MR Imaging® System,"Hyperfine, Inc.",Radiology,LNH
+08/18/2026,K261641,Lower Limb AI (LLAI),"AI Planning Logic, Inc.",Radiology,QIH
+08/16/2026,K260563,CN-Suite,FIND Surgical Sciences Inc. D/B/A FIND Neuro,Neurology,OLX
+08/14/2026,K260898,Transpara (2.1.0),Screenpoint Medical B.V.,Radiology,QDQ
+08/14/2026,K262452,AutoContour (RADAC V6),"Radformation, Inc.",Radiology,QKB
+08/13/2026,K253808,AIR Recon DL,GE Medical Systems,Radiology,LNH
+08/12/2026,K260086,CadAI-B Dx,"BeamWorks, Inc.",Radiology,QDQ
+08/10/2026,K253794,Prostate Core,"Lucida Medical, Ltd.",Radiology,QIH
+08/07/2026,K260567,EW10-EC02 Endoscopy Support Program,Fujifilm Corporation,Gastroenterology-Urology,QNP
+08/07/2026,K253561,Aperio iQC DX Software,"Leica Biosystems Imaging, Inc.",Pathology,SIX
+08/07/2026,K261668,Venue Go,"GE Medical Systems Ultrasound and Primary care Diagnostics, LLC",Radiology,IYN
+08/07/2026,K252571,mdprostate,Mediaire GmbH,Radiology,QIH
+08/06/2026,K261059,Overjet Multi-Image Caries and Charting Assist,"Overjet, Inc.",Radiology,MYN
+08/05/2026,K252853,CAD - Lower GI (EC07-01),"Xiamen Inno Medical Technology Co., Ltd.",Gastroenterology-Urology,QNP
+08/04/2026,K253902,RealGUIDE,3DIEMME SRL,Radiology,QIH
+08/04/2026,K262311,Alturion Series Diagnostic Ultrasound System,"Philips Ultrasound, LLC",Radiology,IYN
+07/31/2026,K254042,WatchPAT SW,"Itamar Medical , Ltd.",Anesthesiology,MNR
+07/31/2026,K253835,Affinity,Hermes Medical Solutions AB,Radiology,QIH
+07/31/2026,K260852,MAGNETOM Flow.Elite;MAGNETOM Flow.Neo;MAGNETOM Flow.Rise;MAGNETOM Flow.Pure,Siemens Healthineers AG,Radiology,LNH
+07/30/2026,K260980,cmAngio® V2.0,"Curemetrix, Inc.",Radiology,QIH
+07/30/2026,K261835,LOGIQ Focus,GE Medical Systems Ultrasound and Primary Care Diagnostics,Radiology,IYN
+07/29/2026,K261210,Cleerly Plaque,"Cleerly, Inc.",Radiology,QIH
+07/28/2026,K260303,"See-Mode Augmented Reporting Tool, Breast (SMART-B)","See-Mode Technologies Pty, Ltd.",Radiology,QDQ
+07/28/2026,K261412,V8/XV8/XH8/H8/cV8/V8 ONE/XV8 ONE/XH8 ONE/H8 ONE/cV8 ONE Diagnostic Ultrasound System; V7/XV7/XH7/H7/cV7/V7 ONE/XV7 ONE/H7 ONE/XH7 ONE/cV7 ONE Diagnostic Ultrasound System; V6/XV6/XH6/H6/cV6/V6 ONE/XV6 ONE/H6 ONE/XH6 ONE/cV6 ONE Diagnostic Ultrasound System; V5/XV5/XH5/H5/cV5 Diagnostic Ultrasound System; V4/XV4/XH4/H4/cV4 Diagnostic Ultrasound System;,"Samsung Medison Co., Ltd.",Radiology,IYN
+07/28/2026,K261427,uMI Panvivo (uMI Panvivo M),"Shanghai United Imaging Healthcare Co., Ltd.",Radiology,KPS
+07/27/2026,K261211,Philips EPIQ Series Diagnostic Ultrasound System; Philips Affiniti Series Diagnostic Ultrasound System,"Philips Ultrasound, LLC",Radiology,IYN
+07/26/2026,K253576,CorVista System® with PCWP Add-On,"Analytics For Life, Inc.",Cardiovascular,DQK
+07/25/2026,K260382,MONARCH Platform (MON-000008),"Auris Health, Inc.",Ear Nose & Throat,EOQ
+07/24/2026,P250029,SimpleScreen CRC,"Freenome, LLC",Molecular Genetics,PHP
+07/24/2026,K260192,DIANA,ROPCA ApS,Radiology,QIH
+07/24/2026,K253452,Accuro 3S,"Rivanna Medical, Inc.",Radiology,IYO
+07/24/2026,K261349,SwiftMR,"Airs Medical, Inc.",Radiology,QIH
+07/23/2026,K254096,VELMENI for DENTISTS (V4D) 3D,"Velmeni, Inc.",Radiology,QIH
+07/21/2026,K253770,CardIQ Suite,GE Medical Systems SCS,Radiology,JAK
+07/20/2026,K261011,Sleep Apnea Feature (v2.0),"Samsung Electronics Co., Ltd.",Anesthesiology,QZW
+07/20/2026,K261535,Hi-D Imaging 4TAVR,Hi-D Imaging AG,Radiology,QIH
+07/17/2026,K253694,Natural Cycles,Natural Cycles Nordic AB,Obstetrics and Gynecology,PYT
+07/15/2026,K260050,WRAP System,"Huneo, LLC",Anesthesiology,MNR
+07/15/2026,K260851,Better Diagnostics Dental Assist (BDDA) Version 1.0,Better Diagnostics AI Corp.,Radiology,MYN
+07/15/2026,K260206,SkeletonPlanner,UPlanner B.V. - Presurgeo,Radiology,QIH
+07/15/2026,K260338,ThinkSono Guidance,ThinkSono GmbH,Radiology,QJU
+07/13/2026,K261085,Rapid Vessel Occlusion (Rapid VO),iSchemaview,Radiology,QAS
+07/10/2026,K261306,AI Contouring (VA10A),Varian Medical Systems,Radiology,QKB
+07/09/2026,K252978,ScioCardio ECG Analysis Platform,"Synergen Technology Labs, LLC",Cardiovascular,DQK
+07/09/2026,K260723,HYDROS Robotic System (HY1000);HYDROS Handpiece (HH1000);HYDROS TRUS Probe (HU1000),Procept Biorobotics,General and Plastic Surgery,PZP
+07/09/2026,K253899,3D-Anywhere,Provect.AI,Radiology,LLZ
+07/08/2026,K253751,CXRDetectAI,"Neurocareai, Inc. (Dba Savelife.Ai)",Radiology,QFM
+07/07/2026,K260973,InferOperate Suite,"Beijing Infervision Healthcare Medical Technology Co., Ltd.",Radiology,QIH
+07/02/2026,K253704,iPredict-DR,"iHealthscreen, Inc.",Ophthalmic,PIB
+07/02/2026,K253463,ILR ECG Analyzer (IM007),"Implicity, Inc.",Cardiovascular,DQK
+07/02/2026,K253884,Koios DS (3.8),"Koios Medical, Inc.",Radiology,POK
+07/02/2026,K260528,OncoStudio,"Oncosoft. Inc.,",Radiology,QKB
+07/01/2026,K261852,OTS Hip,Ortoma AB,Neurology,OLO
 06/29/2026,K253628,"Auto-Seg (SO-0012), Spine Auto-Seg (SO-0012)","Agada Medical, Ltd.",Radiology,QIH
 06/29/2026,K253969,ADAS 3D,Adas3D Medical S.L.,Radiology,QIH
 06/29/2026,K260667,Alturion Series Diagnostic Ultrasound System,"Philips Ultrasound, LLC",Radiology,IYN

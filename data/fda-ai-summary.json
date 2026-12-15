@@ -1,11 +1,11 @@
 {
   "source_page": "https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices",
   "csv_url": "https://www.fda.gov/media/178541/download?attachment",
-  "synced_at_utc": "2026-09-27T02:17:45+00:00",
-  "latest_final_decision": "2026-06-29",
-  "total_list_entries": 1614,
-  "radiology_entries": 1230,
-  "radiology_share_pct": 76.2,
+  "synced_at_utc": "2026-12-15T07:37:18+00:00",
+  "latest_final_decision": "2026-09-30",
+  "total_list_entries": 1709,
+  "radiology_entries": 1295,
+  "radiology_share_pct": 75.8,
   "display_panels": [
     "Radiology",
     "Cardiovascular",
@@ -16,28 +16,37 @@
     "Pathology",
     "Ophthalmic",
     "General and Plastic Surgery",
-    "Other"
+    "Clinical Chemistry",
+    "Dental",
+    "Orthopedic",
+    "Microbiology",
+    "Obstetrics and Gynecology",
+    "General Hospital",
+    "Clinical Toxcicology",
+    "Ear Nose & Throat",
+    "Molecular Genetics",
+    "Immunology"
   ],
   "panel_totals": [
     {
       "panel": "Radiology",
-      "count": 1230
+      "count": 1295
     },
     {
       "panel": "Cardiovascular",
-      "count": 154
+      "count": 164
     },
     {
       "panel": "Neurology",
-      "count": 73
+      "count": 76
     },
     {
       "panel": "Anesthesiology",
-      "count": 30
+      "count": 34
     },
     {
       "panel": "Gastroenterology-Urology",
-      "count": 27
+      "count": 31
     },
     {
       "panel": "Hematology",
@@ -45,39 +54,39 @@
     },
     {
       "panel": "Pathology",
-      "count": 10
+      "count": 12
     },
     {
       "panel": "Ophthalmic",
-      "count": 10
+      "count": 11
     },
     {
       "panel": "General and Plastic Surgery",
-      "count": 9
+      "count": 10
     },
     {
       "panel": "Clinical Chemistry",
       "count": 9
     },
     {
-      "panel": "Orthopedic",
+      "panel": "Dental",
       "count": 8
     },
     {
-      "panel": "Dental",
-      "count": 7
+      "panel": "Orthopedic",
+      "count": 8
     },
     {
       "panel": "Microbiology",
       "count": 7
     },
     {
-      "panel": "General Hospital",
+      "panel": "Obstetrics and Gynecology",
       "count": 6
     },
     {
-      "panel": "Obstetrics and Gynecology",
-      "count": 5
+      "panel": "General Hospital",
+      "count": 6
     },
     {
       "panel": "Clinical Toxcicology",
@@ -85,6 +94,10 @@
     },
     {
       "panel": "Ear Nose & Throat",
+      "count": 3
+    },
+    {
+      "panel": "Molecular Genetics",
       "count": 1
     },
     {
@@ -105,7 +118,17 @@
         "Hematology": 0,
         "Pathology": 2,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -120,7 +143,17 @@
         "Hematology": 0,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -135,7 +168,17 @@
         "Hematology": 0,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -150,7 +193,17 @@
         "Hematology": 0,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -165,7 +218,17 @@
         "Hematology": 0,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -180,7 +243,17 @@
         "Hematology": 0,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -195,7 +268,17 @@
         "Hematology": 1,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -210,7 +293,17 @@
         "Hematology": 0,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -225,7 +318,17 @@
         "Hematology": 0,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -240,7 +343,17 @@
         "Hematology": 1,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -256,7 +369,16 @@
         "Pathology": 0,
         "Ophthalmic": 0,
         "General and Plastic Surgery": 0,
-        "Other": 1
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 1,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -272,7 +394,16 @@
         "Pathology": 0,
         "Ophthalmic": 0,
         "General and Plastic Surgery": 0,
-        "Other": 1
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 1,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -287,7 +418,17 @@
         "Hematology": 0,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -303,7 +444,16 @@
         "Pathology": 0,
         "Ophthalmic": 0,
         "General and Plastic Surgery": 0,
-        "Other": 1
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 1,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -318,7 +468,17 @@
         "Hematology": 0,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -334,7 +494,16 @@
         "Pathology": 0,
         "Ophthalmic": 0,
         "General and Plastic Surgery": 0,
-        "Other": 1
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 1,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -349,7 +518,17 @@
         "Hematology": 1,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 1
+        "General and Plastic Surgery": 1,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -365,7 +544,16 @@
         "Pathology": 0,
         "Ophthalmic": 0,
         "General and Plastic Surgery": 1,
-        "Other": 1
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 1,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -381,7 +569,16 @@
         "Pathology": 0,
         "Ophthalmic": 0,
         "General and Plastic Surgery": 0,
-        "Other": 2
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 2,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -396,7 +593,17 @@
         "Hematology": 0,
         "Pathology": 0,
         "Ophthalmic": 0,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -412,7 +619,16 @@
         "Pathology": 0,
         "Ophthalmic": 0,
         "General and Plastic Surgery": 0,
-        "Other": 1
+        "Clinical Chemistry": 1,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -428,7 +644,16 @@
         "Pathology": 0,
         "Ophthalmic": 0,
         "General and Plastic Surgery": 0,
-        "Other": 2
+        "Clinical Chemistry": 1,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 1,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -444,7 +669,16 @@
         "Pathology": 0,
         "Ophthalmic": 0,
         "General and Plastic Surgery": 1,
-        "Other": 1
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 1
       }
     },
     {
@@ -460,7 +694,16 @@
         "Pathology": 0,
         "Ophthalmic": 1,
         "General and Plastic Surgery": 0,
-        "Other": 5
+        "Clinical Chemistry": 2,
+        "Dental": 2,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 1,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -476,7 +719,16 @@
         "Pathology": 0,
         "Ophthalmic": 1,
         "General and Plastic Surgery": 0,
-        "Other": 6
+        "Clinical Chemistry": 2,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 2,
+        "Obstetrics and Gynecology": 1,
+        "General Hospital": 1,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -492,7 +744,16 @@
         "Pathology": 0,
         "Ophthalmic": 1,
         "General and Plastic Surgery": 0,
-        "Other": 1
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 1,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -507,7 +768,17 @@
         "Hematology": 0,
         "Pathology": 1,
         "Ophthalmic": 1,
-        "General and Plastic Surgery": 0
+        "General and Plastic Surgery": 0,
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -523,7 +794,16 @@
         "Pathology": 0,
         "Ophthalmic": 2,
         "General and Plastic Surgery": 0,
-        "Other": 1
+        "Clinical Chemistry": 1,
+        "Dental": 0,
+        "Orthopedic": 0,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -539,7 +819,16 @@
         "Pathology": 1,
         "Ophthalmic": 1,
         "General and Plastic Surgery": 0,
-        "Other": 3
+        "Clinical Chemistry": 2,
+        "Dental": 0,
+        "Orthopedic": 1,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -555,7 +844,16 @@
         "Pathology": 1,
         "Ophthalmic": 2,
         "General and Plastic Surgery": 2,
-        "Other": 6
+        "Clinical Chemistry": 0,
+        "Dental": 3,
+        "Orthopedic": 1,
+        "Microbiology": 0,
+        "Obstetrics and Gynecology": 0,
+        "General Hospital": 2,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
@@ -571,26 +869,44 @@
         "Pathology": 4,
         "Ophthalmic": 1,
         "General and Plastic Surgery": 2,
-        "Other": 6
+        "Clinical Chemistry": 0,
+        "Dental": 0,
+        "Orthopedic": 3,
+        "Microbiology": 1,
+        "Obstetrics and Gynecology": 2,
+        "General Hospital": 0,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 0,
+        "Molecular Genetics": 0,
+        "Immunology": 0
       }
     },
     {
       "year": 2026,
-      "total": 181,
+      "total": 276,
       "panels": {
-        "Radiology": 135,
-        "Cardiovascular": 15,
-        "Neurology": 8,
-        "Anesthesiology": 4,
-        "Gastroenterology-Urology": 4,
+        "Radiology": 200,
+        "Cardiovascular": 25,
+        "Neurology": 11,
+        "Anesthesiology": 8,
+        "Gastroenterology-Urology": 8,
         "Hematology": 2,
-        "Pathology": 1,
-        "Ophthalmic": 0,
-        "General and Plastic Surgery": 2,
-        "Other": 10
+        "Pathology": 3,
+        "Ophthalmic": 1,
+        "General and Plastic Surgery": 3,
+        "Clinical Chemistry": 0,
+        "Dental": 3,
+        "Orthopedic": 3,
+        "Microbiology": 1,
+        "Obstetrics and Gynecology": 2,
+        "General Hospital": 2,
+        "Clinical Toxcicology": 0,
+        "Ear Nose & Throat": 3,
+        "Molecular Genetics": 1,
+        "Immunology": 0
       }
     }
   ],
-  "csv_sha256": "b1efeb680371f44cae574ae5a5aa548ac8a63391e6888a007b17177d17527880",
+  "csv_sha256": "3fc7963e003a2fffaa27d23282fb757fb22d773c1cef3bd1b74b568ab5109f1e",
   "note": "FDA states that this list is updated periodically and is not comprehensive."
 }
